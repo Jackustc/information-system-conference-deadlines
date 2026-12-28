@@ -85,7 +85,11 @@ globalThis.IS_EVENTS.push(...[
       "Biz AI",
       "BizAI",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "Harpreet Singh, Subrahmanyam Aditya Karanam and Gaurav Shekhar (UT Dallas), with Rohit Aggarwal (UC Riverside)",
+      "source": "https://connect.informs.org/discussion/bizai-2027-invitation-to-join-us-at-ut-dallas"
+    }
   },
   {
     "id": "bizai-2026",
@@ -228,7 +232,11 @@ globalThis.IS_EVENTS.push(...[
       "UPenn",
       "Wharton Accountable AI Lab",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "Wharton Accountable AI Lab, University of Pennsylvania",
+      "source": "https://ai-analytics.wharton.upenn.edu/wharton-accountable-ai-lab/2027-accountable-ai-research-conference/"
+    }
   },
   {
     "id": "wharton-ai-2026",
@@ -267,7 +275,11 @@ globalThis.IS_EVENTS.push(...[
       "UPenn",
       "WHAIR",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "Wharton Human-AI Research, University of Pennsylvania",
+      "source": "https://ai.wharton.upenn.edu/ai-and-the-future-of-work-conference-2026/"
+    }
   },
   {
     "id": "wharton-genai-2026",
@@ -306,7 +318,11 @@ globalThis.IS_EVENTS.push(...[
       "Wharton Human-AI Research",
       "Wharton San Francisco",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "Wharton Human-AI Research, University of Pennsylvania",
+      "source": "https://ai.wharton.upenn.edu/business-generative-ai-conference-2026/"
+    }
   },
   {
     "id": "aifb-2027",
@@ -348,7 +364,11 @@ globalThis.IS_EVENTS.push(...[
       "IDEI",
       "AIFB",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "HKU Business School’s IDEI and AI Evaluation Lab, with partner institutions",
+      "source": "https://www.hkubs.hku.hk/eventsite/idei-conference-jan-2027/"
+    }
   },
   {
     "id": "aimor-2027",

@@ -11,13 +11,38 @@ The deadline cards take inspiration from [Papers With Code AI Deadlines](https:/
 ## Find a call
 
 - Press **/** to search. Try an acronym, a school such as NYU Stern, a city or a submission type. Multiple words must all match.
-- Use **All subjects** to select one or more subjects. Selecting several matches any of them. Subjects describe the whole meeting. For example, [HICSS](https://hicss.hawaii.edu/tracks-and-minitracks/) is General IS and [CHITA](https://cdhai.carey.jhu.edu/cdhai-events/conference-on-health-it-and-analytics-chita/) is Health IS. **Business school AI** combines the AI subject with a business school affiliation in the catalog.
+- **Card view** is the default. Switch to **List view** beside the sort menu to compare one meeting per row. The browser remembers your choice.
+- Select any visible subject button to filter the catalog. Selecting several matches any of them. Select a subject again to remove it or choose **All subjects** to clear just the subject selection. Subjects describe the whole meeting. For example, [HICSS](https://hicss.hawaii.edu/tracks-and-minitracks/) is General IS and [CHITA](https://cdhai.carey.jhu.edu/cdhai-events/conference-on-health-it-and-analytics-chita/) is Health IS. **Business school AI** combines the AI subject with a business school affiliation in the catalog.
+- Combine **AI & analytics** with **Top tier only** to focus on highly rated AI conferences. Select **?** next to the switch to see the criteria, source links and verification date. Each qualifying event also lists its rating sources in **Details**.
 - Open **Location** to select a country or one of the cities indented beneath it. Search for a city, country or region in the menu. For example, type `sao paulo` to find São Paulo under Brazil or `USA` to see all US cities. Turn on **Show past events** for cities with only past editions.
 - You can also filter by region, hybrid attendance, online-only attendance or unconfirmed location. Each edition has its own host location. The filter works with subjects, event type, proceedings, Starred and Calendar.
 - Choose **Group by location** from Location or the sort menu to arrange cards by region, then country, then city. Each country heading counts the visible editions. Hybrid meetings appear once, under their host country. Online-only meetings and events with no confirmed venue appear at the end. Choose **Nearest deadline** to return to deadline order.
 - **Show past events** includes earlier editions. For example, turn it on to see both [CSWIM](https://www.paperfox.ai/conference/cswim2026) and [TSWIM](https://tswim2027.mgt.ncu.edu.tw/) when searching for SWIM. They are separate workshops. A future event can have closed submission tracks.
 - The event name opens the organizer's site. **Details** shows all recorded submissions, including prior milestones, links to the sources, a proceedings explanation and the verification date. When available, the organizer name links to evidence and is searchable. Select the proceedings label for direct access to the evidence.
 - **Calendar** uses submission dates. Select a day to see its events. Each **.ics** link in Details saves a single submission deadline. Import that file into your preferred calendar. Exports are snapshots and do not update if the organizer revises the call.
+
+## How the top tier filter works
+
+This optional filter uses two published ratings because [ICORE removed predominantly Information Systems conferences in 2020](https://www.core.edu.au/icore-portal/is-conferences/). We chose to include a main conference series when it meets either condition.
+
+- The [VHB 2024 Information Systems proceedings table, page 5](https://www.vhbonline.org/fileadmin/vhb/Services/vhb-rating/WI/VHB_Rating_2024_Area_rating_WI.pdf#page=5) rates its proceedings A or A+ for scientific quality.
+- [ICORE 2026](https://www.core.edu.au/icore-portal/icore-portal-2026-rankings-updates) rates the conference A*, its flagship designation.
+
+The filter operates independently of the three blocks and leaves deadline order intact. Workshops do not inherit their host conference’s rating. A missing rating can reflect the scope of either source. Check the exact series and current rating before updating the series IDs, ICORE record links and verification date in [placement.js](placement.js).
+
+## How cards are ordered
+
+The list starts with venues that regularly serve Information Systems researchers, followed by IS-related meetings organized by top-100 business schools, then the remaining events. A divider appears between blocks with matches. Each edition appears once. **Nearest deadline** orders each block independently by its next submission. Meetings without an open deadline follow the dated calls in their block. Choosing name, event date or location changes the order within each block. The calendar keeps its dates in chronological order.
+
+Placement is an editorial choice. The [AIS conference directory](https://aisnet.org/conferences/), [chapter collections](https://aisel.aisnet.org/chapters/), [affiliated collections](https://aisel.aisnet.org/affiliated/) and [ICIS workshop program](https://icis2026.aisconferences.org/events/ancillary-meetings-and-call-for-papers/) document different relationships. For example, AIS lists HICSS as an affiliated series. The [University of Hawaiʻi](https://hicss.hawaii.edu/) organizes it. An [AIS affiliation](https://aisnet.org/conferences/chapter-affiliated-conferences/) allows independent organization.
+
+The [INFORMS Information Systems Society](https://connect.informs.org/iss/conferences/iss-conferences) sponsors CIST, supports SCECR and TEIS, and lists WISE and WITS alongside ICIS. [CHITA](https://cdhai.carey.jhu.edu/cdhai-events/conference-on-health-it-and-analytics-chita/) and [CSWIM](https://www.paperfox.ai/conference/cswim2026) appear before the divider because of their research communities. Their placement makes no claim about AIS affiliation.
+
+The first block takes precedence. CIST and the [INFORMS Annual Meeting](https://meetings.informs.org/wordpress/annual/) appear there across all editions. Other INFORMS meetings, including [ISMS](https://connect.informs.org/isms/conferences/marketing-science-conference) and the [ISS–ISR workshop](https://cist2026.github.io/iss-events/#workshop), remain in the final block.
+
+The middle block uses the [UTD Top 100 Business School Research Rankings, worldwide 2021–2025](https://jsom.utdallas.edu/the-utd-top-100-business-school-research-rankings/views/worldRankings/20212025.php), published March 13, 2026. It includes IS-related conferences, workshops and research symposia organized or co-organized by a listed school, its research centers or faculty teams. Examples include [UT Dallas BizAI](https://connect.informs.org/discussion/bizai-2027-invitation-to-join-us-at-ut-dallas), [MIT Sloan’s BIG.AI](https://ide.mit.edu/events/2027-bigaimit/) and [Boston University Questrom’s Platform Strategy Research Symposium](https://www.bu.edu/dbi/events/). The rank shown in **Details** belongs to the school. It has no effect on **Top tier only**.
+
+Maintain placement evidence in [placement.js](placement.js). First-block selections use the same series IDs as Starred. For the middle block, check the individual edition’s research scope and institutional role. A venue, sponsorship or a chair’s affiliation alone is insufficient. Record the organizer and source in the event’s `organizer` field, then add the edition ID under the relevant school in `utd.schools`. When UTD publishes a new table, review the ranks and eligible schools together with the period, URL and check date. Unreviewed events remain in the final block. Include **placement.js** with the other scripts when packaging an offline copy.
 
 ## Focus on your conferences
 
@@ -63,6 +88,7 @@ The files under **data/** are plain JSON arrays inside a small script wrapper so
 | File | Coverage |
 | --- | --- |
 | ais.js | ICIS, AMCIS, ECIS, PACIS and HICSS |
+| ai.js | AI, machine learning, language processing, computer vision, web search and data mining conferences |
 | regional.js | Regional events, AIS chapters and related meetings |
 | economics.js | Digital economics, platforms, experimentation and IS workshops |
 | societies.js | INFORMS, POMS, affiliated meetings and related conferences |
@@ -103,4 +129,4 @@ node --test
 node tests/browser.mjs
 ```
 
-The first command checks the catalog, link structure, date rules, time zones, filtering, sorting, iCalendar output, conference lists and local collection. It does not check live URL availability. The browser test uses an existing Chrome installation, an isolated temporary profile, a fixed test date and a temporary local inbox. On other systems set `CHROME_PATH` to an existing Chrome executable. It checks seven screen widths, list editing, calendar focus, contribution forms, export, import and inbox delivery. Tests leave the real inbox untouched. The production app uses the device clock.
+The first command checks the catalog, link structure, date rules, time zones, filtering, sorting, iCalendar output, conference lists and local collection. It does not check live URL availability. The browser test uses an existing Chrome installation, an isolated temporary profile, a fixed test date and a temporary local inbox. On other systems set `CHROME_PATH` to an existing Chrome executable. It checks ten screen widths in card view and seven in list view, rating sources, subject selection, list editing, calendar focus, contribution forms, export, import and inbox delivery. Tests leave the real inbox untouched. The production app uses the device clock.

@@ -1,17 +1,20 @@
 :root {
   color-scheme: light;
-  --page: #f7f8fc;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --page: #faf9f6;
   --paper: #fff;
-  --ink: #1b2035;
-  --body: #424b64;
-  --soft: #626d86;
-  --icon: #7b859e;
-  --line: #e3e6ef;
-  --control: #dce0eb;
-  --hover: #f3f4fa;
-  --accent: #6448dc;
-  --tint: #eeebff;
-  --urgent: #cb5d21;
+  --ink: #201f1c;
+  --body: #4a4942;
+  --soft: #6b685f;
+  --icon: #807e76;
+  --line: #e4dfd5;
+  --control: #d9d5cb;
+  --hover: #f2f0eb;
+  --accent: #305c87;
+  --tint: #e6eff9;
+  --urgent: #be422b;
+  --soon: #a26209;
   --good: #178268;
   --shadow: 0 2px 4px #20326a05, 0 1px 2px #20326a03;
   --panel: 0 8px 32px #1f28441c, 0 2px 6px #1f284409;
@@ -27,9 +30,10 @@
   --line:#30374e;
   --control:#3b435a;
   --hover:#272d41;
-  --accent:#b4a4ff;
-  --tint:#342d5b;
+  --accent:#9fcbf8;
+  --tint:#273d56;
   --urgent:#ffa56d;
+  --soon:#f9c269;
   --good:#61cfad;
   --panel: 0 8px 30px #05071680;
 }
@@ -45,20 +49,20 @@ button, a {touch-action:manipulation}
 button {cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px}
 button:disabled {cursor:default}
 a {text-decoration:none; color:inherit}
-:focus-visible {outline:3px solid #9687f5; outline-offset:3px}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
 h1,h2,h3,h4,p {margin:0}
 h1,h2,h3 {letter-spacing:-.024em}
 .icon {width:18px; height:18px; display:inline-block; flex:none; vertical-align:middle}
 .icon.down {width:15px; height:15px; stroke-width:2}
 .icon-btn {width:35px; height:35px; border-radius:8px; color:var(--soft)}
 .icon-btn:hover {color:var(--accent); background:var(--hover)}
-.wrap {width:min(1120px,92%); margin-inline:auto}
+.wrap {width:min(1540px,92%); margin-inline:auto}
 header {background:var(--paper); border-bottom:1px solid var(--line)}
 .topbar,.brand,nav,.settings,.intro,.filters,.toolbar,.count,.list-controls,.views,label.search,.toggle,
 .title-line,.tags,.meta,.meta span,.actions,.submission,.due,.detail-head,.track-links,.publication,footer,.month,.month>div,.cal-caption {
   display:flex; align-items:center;
 }
-.topbar {height:72px; gap:58px}
+.topbar {height:64px; gap:54px}
 .brand {font-size:21px; font-weight:700; letter-spacing:-.8px; gap:10px; white-space:nowrap}
 .brand img {margin-top:-2px}
 nav {height:100%; gap:32px}
@@ -69,14 +73,15 @@ nav [aria-current]::after {content:""; position:absolute; bottom:-1px; left:0; r
 .settings {gap:14px; margin-left:auto}
 .settings .sep {width:1px; height:22px; background:var(--line)}
 #theme .icon {width:20px; height:20px}
-.intro {position:relative; min-height:162px; padding:36px 0 34px; isolation:isolate}
-.headline {max-width:78%}
-h1 {font-weight:680; letter-spacing:-.029em; line-height:1.2; font-size:clamp(28px,3.05vw,39px)}
-.intro p {color:var(--soft); font-size:16px; margin-top:10px; letter-spacing:-.1px}
-.campus {position:absolute; width:33%; max-height:100%; height:auto; z-index:-1; right:-3px; bottom:16px}
-[data-theme=dark] .campus {opacity:.68; filter:hue-rotate(-2deg) brightness(.85)}
+.intro {position:relative; min-height:150px; padding:30px 0 29px; isolation:isolate}
+.headline {max-width:80%}
+h1 {font:500 clamp(34px,3.95vw,64px)/1.08 var(--serif); letter-spacing:-.042em}
+h1 em {color:var(--accent); font-weight:400}
+.intro p {color:var(--body); font:normal clamp(17px,1.47vw,23px)/1.4 var(--serif); margin-top:10px}
+.campus {position:absolute; width:23%; max-height:100%; height:auto; z-index:-1; right:0; top:50%; transform:translateY(-50%); filter:hue-rotate(-42deg) saturate(.55)}
+[data-theme=dark] .campus {opacity:.65}
 .filters {gap:12px; font-size:14px; font-weight:500; color:var(--body)}
-label.search,.filters .trigger {height:46px; border:1px solid var(--control); background:var(--paper); box-shadow:var(--shadow); border-radius:10px}
+label.search,.filters .trigger {height:41px; border:1px solid var(--control); background:var(--paper); box-shadow:var(--shadow); border-radius:8px}
 label.search {flex:1; gap:11px; padding:0 14px; min-width:0; cursor:text}
 label.search:focus-within {border-color:var(--accent); box-shadow:0 0 0 3px var(--tint)}
 label.search .icon {width:20px; height:20px; color:var(--icon)}
@@ -107,7 +112,16 @@ input:checked+.slider:before {transform:translateX(15px)}
 .menu [aria-pressed=true] {color:var(--accent); font-weight:600}
 .menu [aria-pressed=true] .icon {visibility:visible}
 .menu small {display:block; font-size:12px; color:var(--soft); padding:10px; border-top:1px solid var(--line); width:224px}
-#subjects .menu {min-width:240px}
+.switches,.tier-control {display:flex; align-items:center; gap:18px; white-space:nowrap}
+.switches .toggle {margin:0}
+.switches {margin-left:10px}
+.tier-control {gap:6px}
+.tier-help {width:18px; height:18px; border-radius:50%; border:1px solid var(--icon); color:var(--soft); font-size:12px; font-weight:600}
+.tier-help:hover,.tier-help:focus-visible {background:var(--tint); color:var(--accent); border-color:currentColor}
+#subjects {display:flex; flex-wrap:wrap; gap:7px; margin:19px 0 0; padding:18px 0; border-block:1px solid var(--line)}
+#subjects button {background:var(--hover); color:var(--body); border-radius:5px; font:500 12px/1.4 var(--mono); padding:6px 10px; transition:background .12s}
+#subjects button:hover {background:var(--tint); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+#subjects button[aria-pressed=true] {background:var(--accent); color:var(--paper)}
 #location .menu {display:flex; flex-direction:column; width:min(316px,92vw); max-height:clamp(260px,57vh,500px); overflow:hidden}
 #location .menu>button,#location .place-search {flex:none}
 #location-choices {overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:3px}
@@ -126,11 +140,10 @@ input:checked+.slider:before {transform:translateX(15px)}
 #location .menu-label {padding:11px 10px 4px; margin-top:5px; border-top:1px solid var(--line); color:var(--soft); font-size:12px; font-weight:650}
 #location [data-group-location] {border-radius:7px; background:var(--tint); color:var(--accent); margin-bottom:4px}
 #location [data-group-location] .sort {visibility:visible; margin-left:0}
-.dot {width:8px; height:8px; background:var(--tone); border-radius:50%}
 #active-filters {display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:15px}
 #active-filters .icon {width:15px; height:15px}
 .text-button, footer button {color:var(--accent); font-size:13px; font-weight:500; padding:5px}
-.toolbar {margin:28px 0 15px; justify-content:space-between; gap:12px}
+.toolbar {margin:18px 0 13px; justify-content:space-between; gap:12px}
 .count {gap:10px}
 h2 {font-size:21px; font-weight:660; line-height:1.25}
 #total,#saved-count {display:inline-grid; place-content:center; min-width:30px; padding:0 9px; height:24px; font-size:13px; color:var(--accent); font-weight:620; border-radius:18px; background:var(--tint); font-variant-numeric:tabular-nums}
@@ -143,7 +156,23 @@ h2 {font-size:21px; font-weight:660; line-height:1.25}
 .views .icon-btn .icon {width:17px; height:17px; stroke-width:2}
 .views [aria-pressed=true] {background:var(--tint); color:var(--accent)}
 #cards {display:grid; gap:15px}
-#cards.grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards.grid {--columns:4; grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+@media(max-width:1370px) {#cards.grid {--columns:3}}
+@media(max-width:1020px) {#cards.grid {--columns:2}}
+@media(max-width:665px) {#cards.grid {--columns:1}}
+.block-note {grid-column:1/-1; color:var(--soft); font-size:13px; line-height:1.5; margin:0 0 -4px; scroll-margin-top:70px}
+.block-divider {
+  grid-column:1/-1; width:100%; height:8px; margin:14px 0; border:0;
+  background:
+    radial-gradient(circle,var(--accent) 0 3px,transparent 3.5px) center / 8px 8px no-repeat,
+    radial-gradient(circle,var(--icon) 0 2px,transparent 2.5px) calc(50% - 12px) center / 6px 6px no-repeat,
+    radial-gradient(circle,var(--icon) 0 2px,transparent 2.5px) calc(50% + 12px) center / 6px 6px no-repeat,
+    linear-gradient(to right,var(--control) calc(50% - 28px),transparent 0 calc(50% + 28px),var(--control) 0) center / 100% 2px no-repeat;
+}
+.block-note + .location-group,.block-divider + .location-group {margin-top:0}
+@media (forced-colors:active) {
+  .block-divider {height:0; border-top:2px solid CanvasText}
+}
 .location-group {grid-column:1/-1; display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:13px 0 -2px; font-size:17px; font-weight:650}
 .location-group:first-child {margin-top:2px}
 .location-group .icon {color:var(--accent)}
@@ -153,12 +182,12 @@ h2 {font-size:21px; font-weight:660; line-height:1.25}
 .city-group {grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-left:8px; padding-left:18px; border-left:2px solid var(--line); min-width:0}
 .city-group h4 {grid-column:1/-1; display:flex; align-items:center; gap:7px; color:var(--body); font-size:15px; font-weight:620}
 .city-group h4 span {font-size:12px; color:var(--soft); font-weight:500}
-@media(min-width:791px) {
-  .grid .city-group {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:666px) {
+  .grid .city-group {grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
   .grid .city-group:has(>.card:only-of-type) {grid-column:auto; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr}
   .grid .city-group:has(>.card:only-of-type .expanded:not([hidden])) {grid-column:1/-1}
 }
-.card,.calendar-wrap,.empty {background:var(--paper); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow); min-width:0}
+.card,.calendar-wrap,.empty {background:var(--paper); border:1px solid var(--line); border-radius:11px; box-shadow:var(--shadow); min-width:0}
 .card {transition:border-color .15s}
 .card:hover {border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
 .summary {display:grid; grid-template-columns:minmax(0,1fr) 31% 76px; align-items:center; padding:23px 24px 22px 26px; cursor:pointer; position:relative}
@@ -170,6 +199,7 @@ h3 {font-size:22px; font-weight:690; line-height:1.25}
 .title-line a .icon {width:15px; height:15px; margin:-2px 0 0 7px; color:var(--icon); stroke-width:1.8}
 .title-line a:hover .icon {color:var(--accent)}
 .kind {font-size:12px; font-weight:500; color:var(--soft); background:var(--hover); padding:3px 9px; border-radius:6px}
+.list .tags .kind,.grid .title-line .kind {display:none}
 .fullname {font-size:15px; color:var(--body); margin-top:4px; line-height:1.42; letter-spacing:-.06px}
 .meta {flex-wrap:wrap; gap:6px 21px; margin-top:13px; color:var(--soft); font-size:13.5px; font-weight:450}
 .meta span {gap:7px}
@@ -197,6 +227,7 @@ h3 {font-size:22px; font-weight:690; line-height:1.25}
 .digits,.status {font-size:clamp(23px,2.25vw,29px); color:var(--accent); font-weight:650; line-height:1.26; letter-spacing:-.025em; font-variant-numeric:tabular-nums; white-space:nowrap}
 .digits small {font-size:.67em; font-weight:500; margin-left:2px; margin-right:3px; letter-spacing:0}
 .urgent .digits {color:var(--urgent)}
+.soon .digits {color:var(--soon)}
 .status {font-size:22px; color:var(--soft)}
 .due {gap:7px; font-size:13.5px; color:var(--soft); font-variant-numeric:tabular-nums}
 .actions {align-self:stretch; margin-top:-4px; margin-right:-3px; flex-direction:column; justify-content:space-between; align-items:flex-end}
@@ -242,7 +273,7 @@ h3 {font-size:22px; font-weight:690; line-height:1.25}
 .cal-day em {font-style:normal; background:none}
 .cal-day.before {color:var(--soft)}
 .before b {color:var(--soft); background:var(--hover)}
-.cal-day.today span {color:white; background:#6448dc; border-radius:6px; padding:0 5px}
+.cal-day.today span {color:white; background:#305c87; border-radius:6px; padding:0 5px}
 .cal-caption {margin:22px 0 14px; justify-content:space-between}
 footer {justify-content:space-between; padding:24px 0 36px; font-size:13px; color:var(--soft)}
 footer button,footer a {color:var(--soft)}
@@ -252,24 +283,48 @@ footer .icon {width:16px}
 footer button:hover,footer a:hover {color:var(--accent)}
 dialog {width:min(92%,530px); border-radius:18px; border:1px solid var(--line); padding:27px; color:var(--body); background:var(--paper); box-shadow:var(--panel)}
 dialog::backdrop {background:#16183366}
-#guide form {position:absolute; top:18px; right:20px}
+#guide form,#tier-guide form {position:absolute; top:18px; right:20px}
+#tier-title {color:var(--ink); padding-right:26px; font:500 27px/1.15 var(--serif)}
+#tier-guide a,.ratings a,.block-note a {color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+.block-note a .icon {width:12px; height:12px; margin-left:4px; vertical-align:-1px}
+#tier-guide h3 {margin-top:20px}
+#icore-series {display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+#icore-series a {display:inline-flex; align-items:center; gap:5px; text-decoration:none; background:var(--tint); padding:4px 8px; border-radius:5px; font-size:13px}
+#icore-series a:hover {text-decoration:underline}
+#icore-series .icon,.ratings .icon {width:13px; height:13px}
+#vhb-series {font-size:13px; font-weight:550; color:var(--accent)}
+.tier-foot {border-top:1px solid var(--line); padding-top:12px; margin-top:18px; font-size:13px}
+#tier-checked {color:var(--soft); font-size:12px}
 dialog h3 {font-size:16px; margin-top:16px; color:var(--ink)}
 dialog p {font-size:14px; line-height:1.6; margin-top:8px}
 #notice {position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:10; color:var(--paper); background:var(--ink); padding:12px 18px; border-radius:10px; box-shadow:var(--panel); font-size:14px}
-.grid .summary {grid-template-columns:minmax(0,1fr) 63px; grid-template-rows:1fr auto; align-items:start; height:100%}
+/* Cards put the submission ahead of the meeting date, while list rows keep them side by side. */
 .grid .card:has(.expanded:not([hidden])) {grid-column:1/-1}
-.grid .card:has(.expanded:not([hidden])) .summary {height:auto}
-.grid .identity {grid-column:1/-1; padding-right:0; padding-bottom:18px}
-.grid .title-line {padding-right:32px}
-.grid .counter {border:none; padding:16px 0 0; gap:6px; grid-column:1/-1; border-top:1px solid var(--line)}
-.grid .digits {font-size:26px}
-.grid .save {position:absolute; right:22px; top:17px}
-.grid .actions {position:static}
-.grid .actions .details {position:absolute; right:26px; bottom:22px}
-.grid .due {padding-right:64px}
+#cards.grid .card .summary {display:flex; flex-direction:column; align-items:stretch; padding:18px 19px 53px; height:100%}
+#cards.grid .card:has(.expanded:not([hidden])) .summary {height:auto}
+#cards.grid .card .identity {display:contents}
+.grid .title-line {padding-right:28px; gap:7px}
+#cards.grid .title-line h3 {font:500 24px/1.2 var(--serif); letter-spacing:-.035em}
+.grid .kind {font:500 11.5px/1.35 var(--mono); padding:4px 7px; background:var(--tint); color:var(--accent)}
+.grid .fullname {font-size:13px; color:var(--soft); line-height:1.4; min-height:2.8em; margin-top:6px}
+#cards.grid .card .counter {display:grid; grid-template-columns:minmax(0,1fr) auto; order:1; gap:5px 8px; align-items:start; grid-template-rows:minmax(35px,auto) auto; border:none; padding:14px 0; margin-bottom:auto}
+#cards.grid .counter .submission {padding:0; font-size:12.5px; flex-wrap:wrap; gap:2px 5px; line-height:1.35; overflow-wrap:anywhere}
+#cards.grid .counter .extra {font-size:12px}
+#cards.grid .counter .digits {font:600 18px/1.2 var(--mono); letter-spacing:-.045em}
+.grid .digits small {margin-inline:0; font-size:.8em}
+#cards.grid .counter .due {grid-column:1/-1; padding:0; font-size:12.5px}
+.grid .counter .due .icon {display:none}
+.grid .counter .status {font:550 15px/1.3 system-ui,sans-serif; text-align:right; letter-spacing:-.3px; max-width:135px}
+.grid .meta {order:2; flex-direction:column; align-items:flex-start; gap:5px; border-top:1px solid var(--line); padding-top:13px; font-size:13px; margin-top:0}
+.grid .tags {order:3; gap:5px; margin-top:12px}
+.grid .tags .topic {background:var(--hover); color:var(--body); border-radius:5px; font:500 11.5px/1.35 var(--mono); padding:4px 7px}
+.grid .actions {display:contents}
+#cards.grid .summary .actions .save {position:absolute; right:12px; top:12px; margin:0}
+#cards.grid .summary .actions .details {position:absolute; right:18px; bottom:14px; color:var(--accent)}
+.grid .policy {position:absolute; left:19px; bottom:14px; margin:0; min-height:25px; font-size:12px}
 @media(max-width:1100px) {
   .wrap {width:94%}
-  .intro {min-height:145px}
+  .intro {min-height:138px}
   .filters {gap:9px}
   .filters .trigger {padding:0 10px; gap:6px}
   .toggle {margin-left:5px}
@@ -279,14 +334,15 @@ dialog p {font-size:14px; line-height:1.6; margin-top:8px}
   .expanded {margin-inline:20px}
 }
 @media(max-width:970px) {
-  .filters {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto}
-  label.search {grid-column:1/4}
+  .filters {display:grid; grid-template-columns:minmax(0,1fr) auto auto auto}
+  label.search {grid-column:1}
+  .switches {grid-column:1/-1; margin:6px 0 0; gap:22px}
+  #location .menu {left:auto;right:0}
   .filters .trigger {height:40px; width:100%; gap:8px; justify-content:flex-start}
   .filters .trigger .down {margin-left:auto}
-  .toggle {grid-area:1/4/2/5; justify-self:end}
   #proceedings .menu {left:auto; right:0}
   .intro p {font-size:15px; max-width:75%}
-  .campus {width:30%}
+  .campus {width:22%}
   .summary {grid-template-columns:minmax(0,1fr) 36%}
   .actions {position:static; margin:0}
   .summary .actions .save {position:absolute; top:13px; right:17px}
@@ -312,10 +368,8 @@ dialog p {font-size:14px; line-height:1.6; margin-top:8px}
   .intro p {max-width:100%}
   .campus {display:none}
   .wrap {width:91%}
-  .views {display:none}
   .filters .trigger {font-size:13px}
   .toolbar {margin-top:22px}
-  #cards.grid {grid-template-columns:minmax(0,1fr)}
   #cards .card .summary {grid-template-columns:minmax(0,1fr); position:relative; padding:20px; height:auto}
   #cards .card .identity {grid-column:1; padding:0 0 15px}
   .title-line {padding-right:28px; gap:8px}
@@ -344,6 +398,9 @@ dialog p {font-size:14px; line-height:1.6; margin-top:8px}
   .filters .trigger .icon.down {margin-left:0}
   label.search kbd {display:none}
   label.search {padding:0 10px; gap:7px}
+  .filters .trigger .icon:first-child {display:none}
+  .switches {margin-left:0; gap:12px}
+  .switches .toggle {font-size:13px; gap:7px}
 }
 @media(min-width:611px) and (max-width:735px) {
   .filters .trigger {gap:4px; padding-inline:8px}
@@ -358,18 +415,25 @@ dialog p {font-size:14px; line-height:1.6; margin-top:8px}
   .settings .sep {display:none}
   .trigger,#sort .trigger,#zone .trigger {font-size:13px; gap:5px}
   nav button {font-size:13px; gap:6px}
-  h1 {font-size:28px; max-width:410px; text-wrap:balance}
+  h1 {font-size:clamp(30px,8.6vw,42px); max-width:550px; text-wrap:balance}
   .intro {padding:23px 0 19px}
-  .intro p {font-size:14px; margin-top:7px}
+  .intro p {font-size:17px; margin-top:7px}
   .filters {display:flex; flex-wrap:wrap; gap:9px 7px}
-  .filters .dropdown {flex:1 1 45%; min-width:0}
-  .filters .toggle {flex-basis:100%}
+  .filters .dropdown {flex:1 1 auto; min-width:0}
+  .switches {width:100%; flex-wrap:wrap; gap:7px 20px}
+  .switches .toggle {width:auto; font-size:13px; gap:7px}
+  #subjects {margin-top:14px; padding:13px 0; gap:5px}
+  #subjects button {font-size:11.5px; padding:6px 8px}
+  .views {display:flex}
+  .list-controls {gap:10px}
+  .toolbar {flex-wrap:wrap}
+  .filters .trigger .icon:first-child {display:none}
   label.search {flex:1 1 100%; height:44px}
   label.search kbd {display:none}
   .filters .trigger {width:100%; padding:0 11px; gap:7px; font-size:13px; height:38px}
   .filters .trigger .icon:first-child {width:16px}
   .filters .trigger .icon.down {margin-left:auto; width:13px}
-  #location .menu {left:auto; right:0}
+  #location .menu {left:0; right:auto}
   #location .place-search input {font-size:16px}
   .city-group {margin-left:6px; padding-left:10px}
   .location-group {font-size:15px; gap:6px}
@@ -397,12 +461,24 @@ dialog p {font-size:14px; line-height:1.6; margin-top:8px}
   .empty {padding:30px 14px}
   footer {flex-direction:column; gap:4px}
 }
+@media(max-width:490px) {
+  .filters .trigger {padding:0 7px; gap:4px; font-size:12px}
+  .toolbar .list-controls {width:100%; justify-content:space-between}
+  .filters #kind .menu {left:50%; transform:translateX(-50%)}
+}
 @media(max-width:399px) {
   #sort .sort,#zone .globe,nav button .icon {display:none}
   .toolbar {gap:4px}
   .filters .trigger {font-size:12px; padding:0 6px}
   .filters .menu {min-width:180px}
   .filters .trigger {gap:2px}
+  .switches {gap:8px}
+  .switches .toggle {font-size:12px; gap:5px}
+  .tier-control {gap:4px}
+  #cards.grid .card .summary {padding-inline:14px}
+  .grid .policy {left:14px}
+  #cards.grid .summary .actions .details {right:13px}
+  #cards.grid .counter .digits {font-size:16px}
   h2 {font-size:16px}
 }
 @media(max-width:355px) {

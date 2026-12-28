@@ -59,6 +59,7 @@ async function exercisePage() {
   const click = s=>get(s).click();
   const check = (test,label)=>{ if(!test) throw Error(label); };
   const choose = (key, option)=>{
+    if (key==='subjects') return click(`#subjects [data-subject="${option}"]`);
     click('#'+key+' .trigger');
     click(`#${key} [data-option="${option}"]`);
   };
@@ -66,26 +67,119 @@ async function exercisePage() {
     get('#search').value=term;
     get('#search').dispatchEvent(new Event('input'));
   };
+  const checkBlocks = (first, schools, other) => {
+    const groups = [first, schools, other].filter(ids=>ids.length);
+    const cards = get('#cards');
+    const lines = [...cards.querySelectorAll(':scope > hr.block-divider')];
+    check(lines.length===Math.max(groups.length-1,0),'one divider between nonempty blocks');
+    check(lines.every(hr=>!hr.textContent.trim() && hr.offsetWidth===cards.offsetWidth),'full width separators');
+    check(cards.querySelectorAll(':scope > .block-note').length===
+      Number(first.length>0)+Number(schools.length>0),'only visible introductions');
+    for(const [index,ids] of groups.entries()) {
+      const start = index===0 ? cards.firstElementChild : lines[index-1].nextElementSibling;
+      if (ids===other) {
+        check(start.matches('.card,.location-group'),'remaining conferences have no heading');
+      } else {
+        check(start.matches('.block-note') && start.offsetWidth===cards.offsetWidth &&
+          start.nextElementSibling.matches('.card,.location-group'),'full width note above matching block');
+        if (ids===first) {
+          for (const phrase of ['Includes IS conferences','AIS or its chapters','AIS-affiliated conferences','CIST','INFORMS Annual Meeting'])
+            check(start.textContent.includes(phrase),phrase+' in first introduction');
+        } else {
+          const ranking = start.querySelector('a');
+          check(start.id==='business-schools' && start.textContent.includes('IS conferences and workshops organized by schools') &&
+            start.textContent.includes('worldwide, 2021–2025'),'school introduction');
+          check(ranking?.textContent.includes('UTD Top 100 Business School Research Rankings') &&
+            ranking.href===ISPlacement.utd.source && ranking.target==='_blank','official school ranking');
+        }
+      }
+      for (const id of ids) {
+        const card = get('#'+id);
+        check(card && lines.filter(hr=>hr.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).length===index,
+          id+' in visible block '+(index+1));
+      }
+    }
+  };
+  const checkOrder = (sort, zone) => {
+    const rows = IS_EVENTS.map(e=>ISCore.describe(e,Date.now())).filter(row=>!row.past)
+      .sort((a,b)=>ISCore.compare(a,b,sort,zone));
+    const expected = ISPlacement.blocks(rows).map(group=>group.map(row=>row.event.id).join(',')).join(',|,');
+    const visible = [...document.querySelectorAll('#cards > .card,#cards > hr')].map(el=>el.id || '|').join(',');
+    check(visible===expected,'card order '+sort+' '+zone);
+  };
   check(get('#amcis-2027') && !get('#icis-2026'),'initial view');
+  check(get('.headline p em').textContent==='upcoming submission deadlines, counting down','short subtitle');
+  checkBlocks(['icis-2027','hicss-2027','chita-2027','cist-2027','informs-2027','scecr-2027','wise-2027'],
+    ['hcais-winter-2027','wisconsin-ai-2027','bigai-mit-2027','bizai-2027','aim-2027','bu-platforms-2027'],
+    ['aom-2027','www-2027','wopa-2027',
+      'informs-analytics-2027','informs-ics-2027','informs-icss-2027','informs-international-2027','msom-2027']);
+  checkOrder('deadline','source');
+  check(get('#cards.grid') && get('[data-view=grid][aria-pressed=true]'),'cards by default');
+  check(get('#subjects [data-subject="Health IS"]').offsetWidth && get('#subjects [data-subject="Web search"]').offsetWidth,
+    'subjects visible without opening a menu');
+  click('[data-view=list]');
+  check(get('#cards.list') && get('[data-view=list][aria-pressed=true]'),'list mode');
+  checkBlocks(['icis-2027'],['bizai-2027'],['isms-2027']);
+  click('#bizai-2027 .details');
+  check(get('#bizai-2027 .organizer a').href.includes('connect.informs.org') &&
+    get('#bizai-2027 .school-ranking a').href===ISPlacement.utd.source &&
+    get('#bizai-2027 .school-ranking').textContent.includes('No. 2 worldwide'),'edition organizer and school rank');
+  click('#bizai-2027 .details');
+  checkOrder('deadline','source');
+  click('[data-view=grid]');
+  click('#tier-help');
+  check(get('#tier-guide').open && get('#vhb-link').href.includes('WI.pdf#page=5') &&
+    get('#icore-series a[href*="/196/"]') && !get('#top-tier').checked, 'tier help and sources');
+  click('#tier-guide form button');
+  click('#top-tier');
+  check(get('#icis-2027') && get('#ecis-2027') && get('#acl-2027') && get('#ijcai-2027') &&
+    !get('#informs-2027') && !get('#wsdm-2027') && !get('#aaai-collective-2027'),'tier selection');
+  checkBlocks(['icis-2027'],[],['icml-2027','kdd-2027']);
+  click('#acl-2027 .details');
+  check(get('#acl-2027 .ratings a').href.includes('/196/'),'per-conference rating source');
+  click('#acl-2027 .details');
+  choose('subjects','Machine learning');
+  check(get('#icml-2027') && !get('#acl-2027') && !get('#icis-2027'),'intersect subject and tier');
+  checkBlocks([],[],['icml-2027']);
+  choose('subjects','Natural language processing');
+  check(get('#icml-2027') && get('#acl-2027') && !get('#ijcai-2027'),'subject union');
+  choose('subjects','Machine learning');
+  check(!get('#icml-2027') && get('#acl-2027'),'toggle a subject off');
+  choose('subjects','');
+  check(get('#icml-2027') && get('#icis-2027') && !get('#wsdm-2027'),'all subjects retains tier');
+  click('#show-past');
+  check(get('#icis-2026') && !get('#informs-2026'),'tier applies to archive');
+  click('#show-past');
+  click('[data-nav=calendar]');
+  check(get('#acl-2027') && !get('#bizai-2027'),'tier applies to calendar');
+  click('[data-nav=deadlines]');
+  click('[data-clear]');
+  check(!get('#top-tier').checked && get('#wsdm-2027'),'clear tier');
+  choose('sort','date');
+  checkOrder('date','source');
+  choose('sort','deadline');
   const before = get('#amcis-2027 .digits').textContent;
   await new Promise(r=>setTimeout(r,1200));
   check(get('#amcis-2027 .digits').textContent !== before,'live clock');
   check(get('#pacis-2027 .due').textContent.includes('Time unspecified'),'date-only cutoff');
   check(get('#icis-2027 .status').textContent.includes('Unannounced'),'pending call');
   choose('zone','utc');
+  checkOrder('deadline','utc');
   check(get('#amcis-2027 .due').textContent.includes('20:00 UTC'),'UTC conversion');
   click('#amcis-2027 .details');
   check(get('#amcis-2027 .publication a') && get('#amcis-2027 .tracks a'),'evidence');
   click('#amcis-2027 .save');
   click('[data-nav=saved]');
   check(document.querySelectorAll('.card').length===1 && get('#amcis-2027'),'saved view');
+  check(!get('#cards hr'),'single block in Starred');
+  checkBlocks(['amcis-2027'],[],[]);
   choose('location','São Paulo, Brazil');
   check(get('#amcis-2027') && !get('#icis-2027'),'starred location filter');
   click('[data-reset=location]');
   click('[data-nav=deadlines]');
   choose('subjects','Health IS');
-  click('#subjects .trigger');
   check(!get('#hicss-2027') && !get('#sais-2027') && get('#chita-2027'),'health meetings');
+  checkBlocks(['chita-2027'],[],['pods4h-2027']);
   check(!get('#chita-2027 [data-time]') && get('#chita-2027 .counter').textContent.includes('Late January'),'submission window');
   click('#chita-2027 .details');
   check(get('#chita-2027 .organizer a').textContent.includes('Michigan'),'organizer evidence');
@@ -98,6 +192,7 @@ async function exercisePage() {
   check(annArbor.getBoundingClientRect().left > usa.querySelector('button').getBoundingClientRect().left,'nested cities');
   usa.querySelector('button').click();
   check(get('#chita-2027') && !get('#pods4h-2027') && !get('#icis-2027'),'subject and country');
+  check(!get('#cards hr'),'filtered results in one block');
   click('[data-clear]');
   click('#location .trigger');
   get('#find-location').value='sao paulo';
@@ -107,6 +202,9 @@ async function exercisePage() {
   check(get('#amcis-2027') && get('[data-reset=location]').textContent.includes('São Paulo, Brazil'),'Enter selects the city');
   choose('location','Seattle, WA, USA');
   check(get('#informs-2027') && get('#cist-2027') && get('#isms-2027') && !get('#icis-2027'),'one host city');
+  checkBlocks(['cist-2027','informs-2027'],[],['cvpr-2027','isms-2027']);
+  check(get('#cards > .block-divider + .card')?.id==='cvpr-2027','Seattle tutorial proposals precede ISMS');
+  check(get('#cvpr-2027 .submission').textContent.includes('Tutorial proposals'),'closed main call advances to tutorials');
   choose('location','Hybrid');
   check(get('#worldcist-2027') && !get('#miw-2027'),'hybrid meetings');
   choose('location','Online only');
@@ -122,11 +220,12 @@ async function exercisePage() {
   choose('sort','deadline');
   check(!get('.location-group'),'restore normal order');
   search('CSWIM');
+  check(!get('#cards hr'),'empty results have no separator');
+  checkBlocks([],[],[]);
   check(get('[data-past]').textContent.includes('CSWIM 2026'),'CSWIM archive shortcut');
   click('[data-past]');
   choose('location','China');
   choose('subjects','General IS');
-  click('#subjects .trigger');
   click('#cswim-2026 .details');
   check(get('#cswim-2026 .organizer').textContent.includes('Hainan University') &&
     get('#cswim-2026 a[href="https://cswimworkshop.org/"]') &&
@@ -136,15 +235,20 @@ async function exercisePage() {
   search('Fisher AI');
   check(get('[data-past]').textContent.includes('Fisher AI'),'hidden past match');
   click('[data-past]');
-  check(get('#fisher-ai-2026'),'archive');
+  check(get('#fisher-ai-2026') && !get('#cards hr'),'archive with only a second block');
+  checkBlocks([],['fisher-ai-2026'],[]);
   search('CHITA');
   check(get('#chita-2026') && get('#chita-2027'),'CHITA editions');
   search('NYU Stern');
   check(get('#waici-2026'),'school alias');
   search('');
+  checkBlocks(['chita-2026','cswim-2026','wits-2026','wise-2026','web-2026','cist-2026','informs-2026'],
+    ['fisher-ai-2026','waici-2026','code-mit-2026','bizai-2026'],
+    ['www-2027','iss-isr-pdw-2026','informs-dmda-2026','informs-wds-2026']);
+  check(new Set([...document.querySelectorAll('#cards .card')].map(el=>el.id)).size===IS_EVENTS.length,'all editions');
   choose('subjects','Business school AI');
   check(get('#aim-2027') && get('#bizai-2027') && !get('#icis-2027'),'school collection');
-  click('#subjects .trigger');
+  checkBlocks([],['aim-2027','bizai-2027'],['aimor-2027','ibac-2027']);
   click('[data-clear]');
   choose('kind','Workshop');
   choose('proceedings','No');
@@ -153,16 +257,19 @@ async function exercisePage() {
   choose('sort','location');
   click('[data-view=grid]');
   check(get('#cards.grid .location-group') && get('#amcis-2026'),'grouped grid and archive');
+  checkBlocks(['cist-2027','chita-2026'],['code-isb-2027','bizai-2027'],['isms-2027','www-2027']);
   const haikou = get('#cswim-2026').closest('.city-group');
   check(haikou.getAttribute('aria-label')==='Haikou, China' && haikou.contains(get('#cweist-2026')),'one group for both Haikou labels');
   check(get('#cist-2027').closest('.city-group').querySelector('h4').textContent.includes('Seattle, WA'),'US city heading');
   check(!get('#miw-2027').closest('.city-group') && !get('#wise-2027').closest('.city-group'),'no artificial cities');
   check(document.querySelectorAll('.card').length===Number(get('#total').textContent),'grouped grid count');
   choose('sort','name');
+  checkBlocks(['cswim-2026','hicss-2027'],['aifb-2027'],['aom-2027']);
   click('[data-view=list]');
   click('[data-nav=calendar]');
   choose('location','Madison, WI, USA');
   check(get('#wisconsin-ai-2027') && !get('[aria-label*="HCAIS Winter"]') && get('[data-group-location]').hidden,'calendar geography');
+  checkBlocks([],['wisconsin-ai-2027'],[]);
   click('[data-reset=location]');
   click('[aria-label="Next month"]');
   click('[data-day="2027-01-15"]');
@@ -322,6 +429,26 @@ try {
   `});
   await send('Page.navigate',{url:new URL('../index.html', import.meta.url).href});
   await ready();
+  for (const width of [1440,1280,1024,980,820,720,640,412,390,320]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:width<600});
+    const layout = await evaluate(`(() => {
+      const q = selector => document.querySelector(selector);
+      const cards = [...document.querySelectorAll('#cards.grid .card')];
+      const firstTop = cards[0].offsetTop;
+      return {
+        columns: cards.filter(card=>card.offsetTop===firstTop).length,
+        overflow: cards.filter(card=>card.scrollWidth>card.clientWidth+1).map(card=>card.id),
+        bodyWidth: document.body.scrollWidth,
+        searchWidth:q('#search').clientWidth,
+        listSwitch: q('[data-view=list]').offsetWidth>0
+      };
+    })()`);
+    assert.equal(layout.bodyWidth,width,'grid page overflow '+width);
+    assert.equal(layout.columns,width>1370?4:width>1020?3:width>665?2:1,'columns '+width);
+    assert.deepEqual(layout.overflow,[],'card overflow '+width);
+    assert.ok(layout.searchWidth>75 && layout.listSwitch,'grid controls '+width);
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   const count = await evaluate(`(${exercisePage})()`);
   await evaluate("document.querySelector('#location .trigger').click()");
   for(const width of [1440,1024,820,640,412,390,320]) {
@@ -335,6 +462,7 @@ try {
   await send('Page.reload');
   await delay(220);
   await ready();
+  assert.ok(await evaluate("!!document.querySelector('#cards.list')"), 'explicit list preference persists');
   assert.equal(await evaluate(`document.querySelector('#amcis-2027 .save').getAttribute('aria-pressed')`),'true');
   assert.equal(await evaluate(`document.querySelector('#show-past').click();
     document.querySelector('#amcis-2026 .save').getAttribute('aria-pressed')`),'true');
@@ -348,7 +476,7 @@ try {
     document.querySelector('[data-page=history]').click()`);
   await checkHandoff();
   assert.deepEqual(failures,[]);
-  console.log('Passed browser checks for '+count+' editions, 7 viewport sizes, time zones, star lists, offline contributions and inbox delivery.');
+  console.log('Passed browser checks for '+count+' editions, three blocks, UTD rankings, 10 card widths, 7 list widths, tier sources, subjects, time zones, star lists, offline contributions and inbox delivery.');
 } finally {
   if (server.listening) { server.close(); server.closeAllConnections(); }
   child.kill();

@@ -28,7 +28,11 @@ globalThis.IS_EVENTS.push(...[
       "source": "https://connect.informs.org/discussion/link-to-submit-abstract-is-now-open-for-codeisb-conference-on-the-digital-economy-at-the-indian-school-of-business-1?hlmlt=VT",
       "note": "ISB publishes a book of abstracts. Its call does not confirm formal proceedings."
     },
-    "note": "ISB’s event focuses on the digital economy. MIT runs a separate CODE conference on digital experimentation. The revised call may require an INFORMS login."
+    "note": "ISB’s event focuses on the digital economy. MIT runs a separate CODE conference on digital experimentation. The revised call may require an INFORMS login.",
+    "organizer": {
+      "name": "Information Systems area and Srini Raju Centre for IT and the Networked Economy, Indian School of Business",
+      "source": "https://connect.informs.org/discussion/link-to-submit-abstract-is-now-open-for-codeisb-conference-on-the-digital-economy-at-the-indian-school-of-business-1?hlmlt=VT"
+    }
   },
   {
     "id": "cesifo-platforms-2027",
@@ -345,7 +349,11 @@ globalThis.IS_EVENTS.push(...[
       "note": "Boston University’s save-the-date notice gives no proceedings policy."
     },
     "note": "Boston University’s Digital Business Institute announced the symposium and an invitation-only PhD consortium on July 19. Venue and paper deadline remain unconfirmed.",
-    "status": "Unannounced"
+    "status": "Unannounced",
+    "organizer": {
+      "name": "Digital Business Institute, Boston University Questrom School of Business",
+      "source": "https://www.bu.edu/dbi/events/"
+    }
   },
   {
     "id": "wise-2027",
@@ -446,7 +454,7 @@ globalThis.IS_EVENTS.push(...[
     },
     "note": "MIT’s Initiative on the Digital Economy confirmed the deadline in its call reminder.",
     "organizer": {
-      "name": "MIT Initiative on the Digital Economy",
+      "name": "MIT Initiative on the Digital Economy, MIT Sloan School of Management",
       "source": "https://ide.mit.edu/events/2026-conference-on-digital-experimentation-mit-codemit/"
     }
   },

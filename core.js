@@ -81,7 +81,7 @@ globalThis.ISCore = (() => {
   // a time zone, a conference name or the history of the series.
   const regions = {
     Africa: ['Ghana','Morocco','Nigeria','South Africa'],
-    Asia: ['China','India','Indonesia','Singapore','South Korea','Taiwan'],
+    Asia: ['China','India','Indonesia','Japan','Singapore','South Korea','Taiwan'],
     Europe: ['Austria','Denmark','Finland','France','Germany','Greece','Iceland','Ireland','Italy',
       'Luxembourg','Malta','Poland','Portugal','Slovenia','Spain','Sweden','UK'],
     'North America': ['Canada','USA'],

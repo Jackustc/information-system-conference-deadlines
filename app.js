@@ -56,8 +56,8 @@ const activeList = () => S.active(lists);
 const starred = e => activeList().stars.includes(S.series(e));
 const expanded = new Set();
 const state = {
-  nav: load('focus',false) ? 'saved' : 'deadlines', onlyStars: false, layout: load('view','list'), zone: load('zone','source'), dark: load('dark',false),
-  query: '', subjects: new Set(), location: '', kind: '', proceedings: '', showPast: false,
+  nav: load('focus',false) ? 'saved' : 'deadlines', onlyStars: false, layout: load('view','grid'), zone: load('zone','source'), dark: load('dark',false),
+  query: '', subjects: new Set(), topTier:false, location: '', kind: '', proceedings: '', showPast: false,
   sort: 'deadline', month: '', day: ''
 };
 const topicColors = {
@@ -65,10 +65,32 @@ const topicColors = {
   'HCI':'pink', 'AI & analytics':'purple', 'Business school AI':'purple', 'Operations':'orange', 'Health IS':'green',
   'Security':'red', 'Strategy':'blue', 'Design science':'teal', 'Education':'orange',
   'Marketing':'pink', 'Management':'blue', 'Computing':'teal', 'IS engineering':'blue', 'E-commerce':'green',
-  'Decision support':'teal', 'Data studies':'blue'
+  'Decision support':'teal', 'Data studies':'blue', 'Machine learning':'purple',
+  'Data mining':'teal', 'Web search':'blue', 'Natural language processing':'purple', 'Computer vision':'purple'
 };
 const unique = list => [...new Set(list)].sort((a,b) => a.localeCompare(b));
 const subjects = unique(events.flatMap(C.subjectsFor));
+const ratings = new Map(events.map(e=>[e.id,ISPlacement.ratingsFor(e)]));
+function buildSubjects() {
+  $('#subjects').innerHTML = ['',...subjects].map(t=>
+    `<button data-subject="${esc(t)}" aria-pressed="false">${esc(t || 'All subjects')}</button>`).join('');
+}
+function buildTierGuide() {
+  const seen = new Set(), vhb = [], icore = [];
+  for (const e of events) {
+    if (seen.has(S.series(e)) || !ratings.get(e.id).length) continue;
+    seen.add(S.series(e));
+    for (const rating of ratings.get(e.id)) {
+      if (rating.source===ISPlacement.vhbSource) vhb.push(e.short);
+      else icore.push([e.short,rating.source]);
+    }
+  }
+  $('#vhb-link').href = ISPlacement.vhbSource;
+  $('#vhb-series').textContent = vhb.sort().join(' · ');
+  $('#icore-series').innerHTML = icore.sort(([a],[b])=>a.localeCompare(b,'en'))
+    .map(([name,source])=>link(source,esc(name))).join('');
+  $('#tier-checked').textContent = 'Ratings checked ' + fmt(ISPlacement.ratingsChecked);
+}
 const zones = { source: 'Source time', local: 'My time', utc: 'UTC' };
 const orders = { deadline:'Nearest deadline', date:'Event date', name:'Name (A–Z)', location:'Group by location' };
 const regions = unique(events.map(C.regionFor).filter(Boolean));
@@ -82,7 +104,6 @@ for (const e of events.filter(C.regionFor)) {
 }
 const countries = unique([...countryIndex.keys()]);
 const menus = {
-  subjects: ['layers','All subjects',subjects],
   location: ['pin','Location',[]],
   kind: ['tag','Event type', unique(events.map(e=>e.kind))],
   proceedings: ['book','Proceedings',['Yes','No','Unknown']],
@@ -91,7 +112,6 @@ const menus = {
 };
 
 function isSelected(key, value) {
-  if (key === 'subjects') return value ? state.subjects.has(value) : !state.subjects.size;
   return state[key] === value;
 }
 
@@ -124,12 +144,11 @@ function buildMenu(key) {
   const [symbol, placeholder, options] = menus[key];
   const el = $('#' + key);
   const value = state[key];
-  const title = key === 'subjects' ? (value.size ? `Subjects (${value.size})` : placeholder)
-    : key === 'sort' ? orders[value] : key === 'zone' ? zones[value]
+  const title = key === 'sort' ? orders[value] : key === 'zone' ? zones[value]
     : key === 'proceedings' || key === 'location' ? placeholder : value || placeholder;
   const choices = placeholder ? ['', ...options] : options;
   const label = placeholder || (key === 'zone' ? 'Deadline time zone' : 'Sort by');
-  const selectedLabel = placeholder && key !== 'subjects' && value ? value : title;
+  const selectedLabel = placeholder && value ? value : title;
   el.innerHTML = `<button class="trigger ${placeholder && !isSelected(key, '') ? 'active' : ''}" aria-expanded="false"
       aria-controls="${key}-menu" aria-label="${label === selectedLabel ? label : label+', '+esc(selectedLabel)}">
       ${icon(symbol)}<span>${esc(title)}</span>${icon('down')}</button>
@@ -140,7 +159,7 @@ function buildMenu(key) {
         (key === 'kind' ? 'All event types' : key === 'location' ? 'All locations' : key === 'proceedings' ? 'All policies' : placeholder);
       const selected = isSelected(key,v);
       return `<button data-option="${esc(v)}" aria-pressed="${selected}">
-        ${key === 'subjects' && v ? `<span class="dot ${topicColors[v]}"></span>` : ''}${esc(caption)}${icon('check')}</button>`;
+        ${esc(caption)}${icon('check')}</button>`;
     }).join('')}
     ${key==='location' ? `<label class="place-search">${icon('search')}<input type="search" id="find-location" aria-label="Find a city, country or region" placeholder="Find a city, country or region" autocomplete="off"></label>
       <div id="location-choices">${locationChoices()}</div>` : ''}
@@ -167,25 +186,11 @@ function closeMenus() {
 }
 function selectOption(menu, button) {
   const key = menu.id, value = button.dataset.option;
-  if (key === 'subjects') {
-    if (!value) state.subjects.clear();
-    else if (state.subjects.has(value)) state.subjects.delete(value);
-    else state.subjects.add(value);
-    const index = [...menu.querySelectorAll('[data-option]')].indexOf(button);
-    const scrollTop = $('.menu:not([hidden])').scrollTop;
-    buildMenu(key);
-    const trigger = menu.firstElementChild;
-    trigger.setAttribute('aria-expanded','true');
-    trigger.nextElementSibling.hidden = false;
-    trigger.nextElementSibling.scrollTop = scrollTop;
-    menu.querySelectorAll('[data-option]')[index].focus({preventScroll:true});
-  } else {
-    state[key] = value;
-    if (key === 'zone') persist(key,value);
-    closeMenus();
-    buildMenu(key);
-    menu.firstElementChild.focus({preventScroll:true});
-  }
+  state[key] = value;
+  if (key === 'zone') persist(key,value);
+  closeMenus();
+  buildMenu(key);
+  menu.firstElementChild.focus({preventScroll:true});
   filtersChanged();
 }
 
@@ -209,6 +214,11 @@ function updateSettings() {
     `<option value="${esc(l.id)}">${esc(l.name)} (${l.stars.length})</option>`).join('');
   $('#list-picker').value = current.id;
   $('#show-past').checked = state.showPast;
+  $('#top-tier').checked = state.topTier;
+  for (const b of $$('#subjects button')) {
+    const t = b.dataset.subject;
+    b.setAttribute('aria-pressed',t ? state.subjects.has(t) : !state.subjects.size);
+  }
   $('[data-group-location]').hidden = state.nav === 'calendar';
   $('[data-group-location]').setAttribute('aria-pressed', state.sort === 'location');
 }
@@ -254,7 +264,7 @@ function statusBlock(row,now) {
       <span class="due">${last ? due(last) : 'See organizer updates'}</span></div>`;
   }
   const left = C.countdown(d,now).days;
-  return `<div class="counter ${left < 7 ? 'urgent' : ''}">
+  return `<div class="counter ${left < 7 ? 'urgent' : left < 14 ? 'soon' : ''}">
     <div class="submission"><span>${esc(d.type)}</span>${pending.length>1 ? `<button class="extra" data-detail title="See all submissions">+${pending.length-1} more</button>` : ''}</div>
     <div class="digits" role="timer" data-time="${e.id}" aria-label="Time to submission">${clockText(d, now)}</div>
     <div class="due">${icon('clock')}${due(d)}</div>
@@ -281,6 +291,7 @@ function card(row, now) {
           <span>${icon('pin')}${esc(e.location || 'Location unconfirmed')}</span>
         </div>
         <div class="tags">
+          <span class="kind">${esc(e.kind)}</span>
           ${e.topics.map(tag).join('')}
           <button class="policy" data-policy title="View proceedings evidence">${icon('book')}Proceedings · <b class="policy-${e.proceedings.status}">${e.proceedings.status}</b></button>
         </div>
@@ -298,6 +309,9 @@ function card(row, now) {
 function details(row, now) {
   const {event:e, deadlines} = row;
   const p = e.proceedings;
+  const sources = ratings.get(e.id);
+  const school = ISPlacement.schoolFor(e);
+  const {utd} = ISPlacement;
   const items = deadlines.map(d => {
     const closed = C.passed(d,now);
     const alt = state.zone === 'source' ? 'local' : 'source';
@@ -318,6 +332,8 @@ function details(row, now) {
     </div>
     ${e.note ? `<p>${esc(e.note)}</p>`:''}
     ${e.organizer ? `<p class="organizer">Organizer · ${link(e.organizer.source,esc(e.organizer.name))}</p>` : ''}
+    ${school ? `<p class="school-ranking">Business school · ${esc(school.name)} · ${link(utd.source, 'No. '+school.rank+' worldwide (UTD, '+utd.period+')')}</p>` : ''}
+    ${sources.length ? `<p class="ratings">Conference ratings · ${sources.map(r=>link(r.source,esc(r.label))).join(' · ')}</p>` : ''}
     ${items ? `<ul class="tracks">${items}</ul>`:''}
     <div class="publication">
       <div><strong>Proceedings · ${p.status}</strong><p>${esc(p.note)} ${link(p.source,'Source')}</p></div>
@@ -341,12 +357,11 @@ function downloadDeadline(e,index) {
 }
 
 function filterChips() {
-  const chips = [...state.subjects].map(t =>
-    `<button data-remove="${esc(t)}" class="topic ${topicColors[t]}">${esc(t)} ${icon('x')}</button>`);
+  const chips = [];
   if (state.kind) chips.push(`<button class="topic blue" data-reset="kind">${esc(state.kind)} ${icon('x')}</button>`);
   if (state.location) chips.push(`<button class="topic purple" data-reset="location">${icon('pin')}${esc(state.location)} ${icon('x')}</button>`);
   if (state.proceedings) chips.push(`<button class="topic teal" data-reset="proceedings">Proceedings · ${state.proceedings} ${icon('x')}</button>`);
-  $('#active-filters').hidden = chips.length === 0;
+  $('#active-filters').hidden = !chips.length && !state.subjects.size && !state.topTier;
   $('#active-filters').innerHTML = chips.join('') + '<button class="text-button" data-clear>Clear filters</button>';
 }
 
@@ -429,13 +444,26 @@ function groupedCards(rows, now) {
   }).join('');
 }
 
+function blockNote(event) {
+  const {utd, blockFor} = ISPlacement;
+  switch (blockFor(event)) {
+    case 'is':
+      return '<p class="block-note">Includes IS conferences organized by AIS or its chapters, AIS-affiliated conferences, and INFORMS events such as CIST and the INFORMS Annual Meeting.</p>';
+    case 'schools':
+      return `<p id="business-schools" class="block-note">Includes IS conferences and workshops organized by schools in the ${link(utd.source, 'UTD Top 100 Business School Research Rankings')} (worldwide, ${utd.period}).</p>`;
+    default:
+      return '';
+  }
+}
+
 let showing = new Map();
 let nextChange = Infinity;
 function render() {
   const now = Date.now();
   const isCalendar = state.nav === 'calendar';
   const isSaved = state.nav === 'saved' || (isCalendar && state.onlyStars);
-  const eligible = events.filter(e => (!isSaved || starred(e)) && C.matches(e,state))
+  const eligible = events.filter(e => (!isSaved || starred(e)) &&
+    (!state.topTier || ratings.get(e.id).length) && C.matches(e,state))
     .map(e=>C.describe(e,now));
   const archive = state.showPast ? [] : eligible.filter(r=>r.past);
   const hidden = archive.length;
@@ -459,8 +487,14 @@ function render() {
     ${isEmpty?'<button data-edit-stars>Choose conferences</button>':hidden?`<button data-past>${pastLabel}</button>`:'<button data-clear>Clear filters</button>'}
   </div>`;
   $('#cards').className = state.layout;
-  $('#cards').innerHTML = !result.length ? empty : !isCalendar && state.sort === 'location'
-    ? groupedCards(result,now) : result.map(r=>card(r,now)).join('');
+  const renderBlock = block => {
+    const cards = !isCalendar && state.sort === 'location'
+      ? groupedCards(block,now) : block.map(r=>card(r,now)).join('');
+    return blockNote(block[0].event) + cards;
+  };
+  $('#cards').innerHTML = result.length
+    ? globalThis.ISPlacement.blocks(result).map(renderBlock).join('<hr class="block-divider">')
+    : empty;
   $('#more').innerHTML = result.length && hidden ? `<button data-past>${pastLabel} ${icon('down')}</button>`:'';
   filterChips();
   updateSettings();
@@ -472,8 +506,9 @@ function render() {
 function resetFilters() {
   state.query = $('#search').value = '';
   state.subjects.clear();
+  state.topTier = false;
   state.proceedings = state.kind = state.location = '';
-  ['subjects','location','kind','proceedings'].forEach(buildMenu);
+  ['location','kind','proceedings'].forEach(buildMenu);
 }
 function filtersChanged() {
   state.day = '';
@@ -530,6 +565,8 @@ document.addEventListener('click', ev => {
     state.dark = !state.dark;
     persist('dark',state.dark);
     updateSettings();
+  } else if (btn.id === 'tier-help') {
+    $('#tier-guide').showModal();
   } else if (btn.id === 'about') {
     $('#guide').showModal();
   } else if (d.nav) {
@@ -551,12 +588,15 @@ document.addEventListener('click', ev => {
     state.day = state.day===d.day?'':d.day;
     render();
     if (state.day) $('.cal-caption').scrollIntoView({block:'start'});
-  } else if ('topic' in d || 'remove' in d) {
-    if (d.remove) state.subjects.delete(d.remove);
-    else state.subjects = new Set([d.topic]);
-    buildMenu('subjects');
+  } else if ('subject' in d) {
+    if (!d.subject) state.subjects.clear();
+    else if (state.subjects.has(d.subject)) state.subjects.delete(d.subject);
+    else state.subjects.add(d.subject);
     filtersChanged();
-    if (d.topic) $('.filters').scrollIntoView({block:'nearest'});
+  } else if (d.topic) {
+    state.subjects = new Set([d.topic]);
+    filtersChanged();
+    $('#subjects').scrollIntoView({block:'nearest'});
   } else if (d.reset) {
     state[d.reset] = '';
     buildMenu(d.reset);
@@ -609,6 +649,10 @@ $('#search').addEventListener('input',ev=>{
   state.query = ev.target.value;
   filtersChanged();
 });
+$('#top-tier').addEventListener('change',ev=>{
+  state.topTier = ev.target.checked;
+  filtersChanged();
+});
 $('#show-past').addEventListener('change',ev=>{
   state.showPast = ev.target.checked;
   filtersChanged();
@@ -628,10 +672,14 @@ function tick() {
     const deadline = showing.get(el.dataset.time).next;
     if (C.instant(deadline)!==null) {
       el.innerHTML = clockText(deadline,now);
-      el.parentElement.classList.toggle('urgent',C.instant(deadline)-now < 7*86400000);
+      const remaining = C.instant(deadline)-now;
+      el.parentElement.classList.toggle('urgent',remaining < 7*86400000);
+      el.parentElement.classList.toggle('soon',remaining >= 7*86400000 && remaining < 14*86400000);
     }
   }
 }
+buildSubjects();
+buildTierGuide();
 Object.keys(menus).forEach(buildMenu);
 $('#coverage').textContent = `${events.length} event editions · Last checked ${fmt(events.map(e=>e.checked).sort().at(-1))}`;
 render();

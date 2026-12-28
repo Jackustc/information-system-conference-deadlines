@@ -19,7 +19,7 @@ const dataFiles = readdirSync(join(root, 'data'), {withFileTypes: true})
   .map(f => 'data/' + f.name);
 const assets = new Set([
   'index.html', 'style.css', 'mark.svg', 'campus.svg', 'core.js', 'app.js',
-  'community.css', 'community.js', 'contributions.js', 'stars.js', ...dataFiles
+  'community.css', 'community.js', 'contributions.js', 'stars.js', 'placement.js', ...dataFiles
 ]);
 
 // The data files wrap strict JSON to support file://. Read just the array.

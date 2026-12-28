@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 require('../core.js');
+require('../stars.js');
+require('../placement.js');
 
 const root = path.join(__dirname, '..');
 const files = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.js')).sort();
@@ -10,7 +12,8 @@ const catalog = [];
 const topics = new Set([
   'General IS', 'Digital economics', 'Platforms', 'AI & analytics', 'HCI', 'Technology & society',
   'Operations', 'Security', 'Health IS', 'Design science', 'Education', 'Strategy',
-  'Computing', 'IS engineering', 'Marketing', 'Management', 'E-commerce', 'Data studies', 'Decision support'
+  'Computing', 'IS engineering', 'Marketing', 'Management', 'E-commerce', 'Data studies', 'Decision support',
+  'Machine learning', 'Natural language processing', 'Web search', 'Data mining', 'Computer vision'
 ]);
 
 // Parse the JSON inside the browser wrapper without running arbitrary data as code.
@@ -21,8 +24,8 @@ test('the local page loads every data file exactly once before the app', () => {
     .map(match => match[1]);
   const data = loaded.filter(src => src.startsWith('data/'));
   assert.deepEqual([...data].sort(), files.map(f => 'data/' + f));
-  assert.ok(loaded.includes('core.js'));
-  for (const src of [...data, 'core.js']) {
+  for (const src of [...data, 'core.js', 'stars.js', 'placement.js']) {
+    assert.equal(loaded.filter(name=>name===src).length, 1, src);
     assert.ok(loaded.indexOf(src) < loaded.indexOf('app.js'), src);
   }
 });
@@ -149,6 +152,127 @@ test('event IDs used for bookmarks and exported calendar entries are unique', ()
     assert.ok(!ids.has(e.id), 'duplicate saved ID ' + e.id);
     ids.add(e.id);
   }
+});
+
+test('every placement has a distinct series, a reason and a checkable source', () => {
+  date(ISPlacement.checked, 'placement review');
+  const reviewed = new Set();
+  for (const entry of ISPlacement.evidence) {
+    strings(entry.series, entry.basis);
+    nonempty(entry.basis, 'placement reason');
+    if (!entry.useCatalogCalls) link(entry.source, entry.basis);
+    for (const id of entry.series) {
+      assert.ok(!reviewed.has(id), 'duplicate series ' + id);
+      const editions = catalog.filter(e => ISStars.series(e) === id);
+      assert.ok(editions.length, 'missing series ' + id);
+      if (entry.useCatalogCalls) for (const e of editions) link(e.call, e.id);
+      reviewed.add(id);
+    }
+  }
+});
+
+test('existing IS selections keep precedence and every edition appears exactly once', () => {
+  const rows = catalog.map(event => ({event}));
+  const [before, schools, after] = ISPlacement.blocks(rows);
+  assert.deepEqual([...before, ...schools, ...after].map(r => r.event.id).sort(), rows.map(r => r.event.id).sort());
+  const series = block => new Set(block.map(r => ISStars.series(r.event)));
+  const first = series(before), middle = series(schools), last = series(after);
+  for (const id of first) assert.ok(!middle.has(id) && !last.has(id), id);
+  for (const id of ['icis','amcis','ecis','pacis','hicss','wi','conf-irm','whiceb','iceb','mcis',
+    'sais','scis','aim-france','sig-ai','hits','cist','informs','teis','web','cswim',
+    'scecr','wise','wits','chita']) assert.ok(first.has(id), id);
+  for (const id of ['aim','bizai','bigai-mit','code-mit','code-isb','bu-platforms','fisher-ai',
+    'wharton-ai','aifb','waici','hcais-winter']) assert.ok(middle.has(id), id);
+  for (const id of ['www','w4a','aimor','ibac','informs-ics','informs-analytics','isms','poms','aom','chi'])
+    assert.ok(last.has(id), id);
+  assert.deepEqual(ISPlacement.blocks(before), [before]);
+  assert.deepEqual(ISPlacement.blocks(schools), [schools]);
+  assert.deepEqual(ISPlacement.blocks(after), [after]);
+  assert.deepEqual(ISPlacement.blocks([]), []);
+  const renamed = {event:{id:'renamed-2031',series:'chita'}};
+  const unrelated = {event:{id:'not-icis-2031',short:'ICIS',name:'AIS INFORMS',topics:['General IS']}};
+  assert.deepEqual(ISPlacement.blocks([unrelated,renamed]), [[renamed],[unrelated]]);
+});
+
+test('UTD placement requires edition-level evidence and a top-100 worldwide school', () => {
+  const {utd, blockFor} = ISPlacement;
+  date(utd.checked, 'school ranking review');
+  link(utd.source, 'UTD worldwide ranking');
+  assert.equal(new URL(utd.source).hostname, 'jsom.utdallas.edu');
+  assert.ok(utd.source.endsWith('/worldRankings/'+utd.period.replace('–','')+'.php'));
+  const seen = new Set();
+  for (const school of utd.schools) {
+    nonempty(school.name, 'organizing school');
+    assert.ok(Number.isInteger(school.rank) && school.rank >= 1 && school.rank <= 100, school.name);
+    assert.ok(school.editions.length, school.name);
+    for (const id of school.editions) {
+      assert.ok(!seen.has(id), id);
+      const event = catalog.find(e => e.id === id);
+      assert.ok(event, id);
+      link(event.organizer?.source, id);
+      assert.equal(ISPlacement.schoolFor(event), school);
+      assert.equal(blockFor(event), 'schools');
+      seen.add(id);
+    }
+  }
+  const aim = catalog.find(e => e.id === 'aim-2027');
+  assert.equal(blockFor({...aim, id:'aim-2031', year:2031}), 'other');
+  assert.equal(blockFor({...aim, series:'chita'}), 'is');
+  assert.equal(blockFor(catalog.find(e=>e.id==='wopa-2027')), 'other');
+});
+
+test('each block inherits the selected order, with open calls first in deadline order', () => {
+  const rows = catalog.map(e => ISCore.describe(e, Date.parse('2026-12-28T15:00Z')));
+  for (const order of ['deadline','name','date','location']) {
+    for (const zone of ['source','utc','local']) {
+      const compare = (a,b) => ISCore.compare(a,b,order,zone);
+      const blocks = ISPlacement.blocks([...rows].sort(compare));
+      assert.equal(blocks.length,3);
+      for (const block of blocks) {
+        assert.deepEqual(block,[...block].sort(compare));
+        if (order !== 'deadline') continue;
+        const days = block.filter(r => r.next).map(r => ISCore.clock(r.next,zone).date);
+        assert.ok(days.length > 1);
+        assert.deepEqual(days, [...days].sort());
+        assert.ok(block.slice(0,days.length).every(r => r.next));
+      }
+    }
+  }
+});
+
+test('CIST and the Annual Meeting precede the remaining INFORMS events across editions', () => {
+  const [before, schools, after] = ISPlacement.blocks(catalog.map(event => ({event})));
+  const isGroup = before.map(row=>ISStars.series(row.event));
+  for (const id of ['cist','informs','scecr','teis']) assert.ok(isGroup.includes(id), id);
+  assert.ok(schools.some(row => row.event.id==='bizai-2027'));
+  for (const id of ['iss-isr-pdw','informs-international','informs-analytics','informs-ics','informs-icss',
+    'informs-wds','informs-dmda','msom','isms']) {
+    assert.ok(!isGroup.includes(id), id);
+    assert.ok(after.some(row=>ISStars.series(row.event)===id), id);
+  }
+});
+
+test('tier evidence matches specific main conference series independently of placement', () => {
+  date(ISPlacement.ratingsChecked, 'last tier review');
+  const names = new Set();
+  for (const e of catalog) {
+    const ratings = ISPlacement.ratingsFor(e);
+    if (!ratings.length) continue;
+    names.add(ISStars.series(e));
+    assert.equal(e.kind, 'Conference', e.id);
+    for (const r of ratings) {
+      link(r.source,e.id);
+      if (r.label === 'VHB 2024 · A') assert.match(r.source,/vhbonline\.org\/.*WI\.pdf#page=5$/);
+      else {
+        assert.equal(r.label,'ICORE 2026 · A*');
+        assert.match(r.source,/portal\.core\.edu\.au\/conf-ranks\/\d+\/$/);
+      }
+    }
+  }
+  assert.deepEqual([...names].sort(), ['aaai','acl','acm-ec','chi','cvpr','ecis','icis','iclr','icml','ijcai','kdd','neurips','www']);
+  assert.deepEqual(ISPlacement.ratingsFor({id:'aaai-collective-2027',kind:'Workshop'}),[]);
+  assert.deepEqual(ISPlacement.ratingsFor({id:'other-2030',series:'icis',kind:'Workshop'}),[]);
+  assert.equal(ISPlacement.ratingsFor({id:'icis-2030',kind:'Conference'}).length,1);
 });
 
 test('subjects describe the meeting rather than individual tracks or annual themes', () => {

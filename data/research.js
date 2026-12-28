@@ -606,8 +606,8 @@ globalThis.IS_EVENTS.push(...[
       "business school"
     ],
     "organizer": {
-      "name": "Gal Oestreicher-Singer and Raveesh Mayya",
-      "source": "https://connect.informs.org/discussion/ai-and-innovation-workshop-waici-2026-october-1-and-2-nyu-stern-1"
+      "name": "Gal Oestreicher-Singer and Raveesh Mayya, in partnership with NYU Stern’s Fubon Center",
+      "source": "https://www.stern.nyu.edu/experience-stern/about/departments-centers-initiatives/fubon-center/waici-2026"
     }
   },
   {
@@ -650,7 +650,11 @@ globalThis.IS_EVENTS.push(...[
       "University of Wisconsin",
       "UW Madison",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "Wisconsin School of Business, University of Wisconsin–Madison",
+      "source": "https://business.wisc.edu/event/symposium-on-artificial-intelligence-in-marketing-2027/"
+    }
   },
   {
     "id": "sig-dspe-2027",
@@ -716,6 +720,10 @@ globalThis.IS_EVENTS.push(...[
       "Penn",
       "UPenn",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "Wharton Human-AI Research, University of Pennsylvania",
+      "source": "https://ai.wharton.upenn.edu/ai-and-the-future-of-work-conference-2027/"
+    }
   }
 ]);

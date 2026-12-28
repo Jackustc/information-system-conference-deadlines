@@ -316,7 +316,11 @@ globalThis.IS_EVENTS.push(...[
       "BIG.AI@MIT",
       "Initiative on the Digital Economy",
       "business school"
-    ]
+    ],
+    "organizer": {
+      "name": "MIT Initiative on the Digital Economy, MIT Sloan School of Management",
+      "source": "https://ide.mit.edu/events/2027-bigaimit/"
+    }
   },
   {
     "id": "icwsm-2027",
