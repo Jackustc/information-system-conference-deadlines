@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Discover Information Systems conferences and workshops. Browse calls, track submission deadlines, and verify proceedings policies.">
+  <title>Information System Conference Deadlines</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="community.css">
+  <script>globalThis.IS_EVENTS = [];</script>
+  <script defer src="data/ais.js"></script>
+  <script defer src="data/economics.js"></script>
+  <script defer src="data/workshops.js"></script>
+  <script defer src="data/research.js"></script>
+  <script defer src="data/business.js"></script>
+  <script defer src="data/societies.js"></script>
+  <script defer src="data/regional.js"></script>
+  <script defer src="data/health.js"></script>
+  <script defer src="data/is-economics.js"></script>
+  <script defer src="data/is-scholars.js"></script>
+  <script defer src="data/chapters.js"></script>
+  <script defer src="data/specialties.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="stars.js"></script>
+  <script defer src="contributions.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="community.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./index.html"><img src="mark.svg" width="34" height="34" alt="">IS Deadlines</a>
+      <nav aria-label="Main navigation">
+        <button data-nav="deadlines" aria-current="page"><i data-icon="list"></i>Deadlines</button>
+        <button data-nav="calendar"><i data-icon="calendar"></i>Calendar</button>
+        <button data-nav="saved"><i data-icon="star"></i>Starred<span id="saved-count" hidden></span></button>
+        <button data-contribute="conference" class="contribute"><i data-icon="plus"></i>Contribute</button>
+      </nav>
+      <div class="settings">
+        <div id="zone" class="dropdown"></div>
+        <span class="sep"></span>
+        <button class="icon-btn" id="theme" aria-label="Use dark theme"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="headline">
+        <h1>Information System Conference Deadlines</h1>
+        <p>Track submission deadlines for Information Systems conferences and workshops.</p>
+      </div>
+      <img src="campus.svg" width="414" height="144" alt="" class="campus">
+    </div>
+    <section id="star-tools" aria-label="Conference lists" hidden>
+      <div class="list-select">
+        <i data-icon="star"></i>
+        <select id="list-picker" aria-label="Active conference list"></select>
+        <i data-icon="down"></i>
+      </div>
+      <label class="toggle" id="calendar-focus" hidden><input type="checkbox" role="switch" id="only-stars"><span class="slider"></span>Starred only</label>
+      <div class="list-actions">
+        <button id="edit-stars"><i data-icon="edit"></i>Edit list</button>
+        <button id="new-list"><i data-icon="plus"></i>New list</button>
+      </div>
+    </section>
+    <section class="filters" aria-label="Filter events">
+      <label class="search">
+        <i data-icon="search"></i>
+        <input id="search" type="search" autocomplete="off" placeholder="Search events or schools" aria-label="Search events, topics, schools, organizers or locations">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="dropdown" id="subjects"></div>
+      <div class="dropdown" id="location"></div>
+      <div class="dropdown" id="kind"></div>
+      <div class="dropdown" id="proceedings"></div>
+      <label class="toggle"><input type="checkbox" role="switch" id="show-past"><span class="slider"></span>Show past events</label>
+    </section>
+    <div id="active-filters" hidden></div>
+    <section aria-labelledby="results-title" id="results">
+      <div class="toolbar">
+        <div class="count" aria-live="polite" aria-atomic="true">
+          <h2 id="results-title">Upcoming events</h2><span id="total"></span>
+        </div>
+        <div class="list-controls">
+          <div class="dropdown" id="sort"></div>
+          <div class="views" role="group" aria-label="View layout">
+            <button class="icon-btn" data-view="list" title="List view" aria-label="List view"><i data-icon="list"></i></button>
+            <button class="icon-btn" data-view="grid" title="Grid view" aria-label="Grid view"><i data-icon="grid"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="calendar" hidden></div>
+      <div id="cards"></div>
+      <div id="more"></div>
+    </section>
+    <noscript>Enable JavaScript to load the local event catalog.</noscript>
+    <footer>
+      <span id="coverage"></span>
+      <div class="resources">
+        <a href="https://github.com/Jackustc/information-system-conference-deadlines" id="repository" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="out"></i></a>
+        <button id="about"><i data-icon="info"></i>About the data</button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="icon-btn" aria-label="Close"><i data-icon="x"></i></button></form>
+    <h2 id="guide-title">About the data</h2>
+    <p>This catalog is a snapshot of public calls. Open an event’s details for its sources, publication policy and check date. Organizers can change dates or add submission tracks.</p>
+    <h3>Subjects and locations</h3>
+    <p>Subjects reflect the scope of the whole meeting. Broad conferences such as HICSS appear under General IS. Health IS covers meetings dedicated to health information technology.</p>
+    <p>Choose a region or country under Location, or search for a city. Group by location arranges results by region, country and city. Hybrid meetings appear under the host country. Online-only meetings and unconfirmed locations have separate groups.</p>
+    <h3>Reading a deadline</h3>
+    <p>The first upcoming submission on each card drives its countdown. Some calls have mandatory earlier steps. Check the full list in Details before you submit.</p>
+    <p>Only deadlines with a confirmed time and UTC offset have live clocks. AoE means Anywhere on Earth (UTC−12). Date-only entries count calendar days in the stated zone, or your device’s calendar if no zone is available. They stay on the published date when you change time zones.</p>
+    <h3>Missing information</h3>
+    <p>Unannounced means the organizers have yet to publish the deadline. Unverified means the available evidence is insufficient. A closed submission can belong to a future event. Show past events includes earlier editions.</p>
+    <h3>Proceedings</h3>
+    <p>Yes means there is evidence for at least one track. No requires an explicit exclusion. Unknown means publication is unconfirmed. Check the linked policy for exceptions and opt-outs.</p>
+    <h3>Local storage</h3>
+    <p>Stars follow a conference across editions. In Starred, make separate lists or edit your current list. Calendar can show just the active list. Your lists and display preferences stay in this browser.</p>
+    <h3>Contributions</h3>
+    <p>Suggest a new event, verify proceedings or report an error. Include a link to the supporting evidence. On the website, use Review on GitHub to prepare a public issue. You decide when to post it. When working offline, export your suggestion from My submissions to share it.</p>
+  </dialog>
+  <dialog id="list-editor" class="community" aria-labelledby="editor-title"></dialog>
+  <dialog id="contributions" class="community" aria-labelledby="contribution-title">
+    <div class="dialog-heading">
+      <h2 id="contribution-title">Contribute</h2>
+      <button class="icon-btn" data-dismiss aria-label="Close"><i data-icon="x"></i></button>
+    </div>
+    <div class="dialog-tabs">
+      <button data-page="form">Suggest a change</button>
+      <button data-page="history">My submissions <span id="submission-count"></span></button>
+    </div>
+    <form id="suggestion-form">
+      <div class="choices" role="group" aria-label="Type of suggestion">
+        <button type="button" data-kind="conference"><i data-icon="plus"></i>New event</button>
+        <button type="button" data-kind="proceedings"><i data-icon="book"></i>Proceedings</button>
+        <button type="button" data-kind="fix"><i data-icon="edit"></i>Correction</button>
+      </div>
+      <div id="new-fields">
+        <label>Conference or workshop name<input name="name" required maxlength="180" placeholder="Full name or acronym"></label>
+        <label>Year <span>(optional)</span><input name="year" inputmode="numeric" maxlength="4" pattern="[1-9][0-9]{3}" placeholder="YYYY"></label>
+      </div>
+      <label id="event-field">Event edition<select name="eventId" required></select></label>
+      <label id="policy-field">Does this edition have proceedings?
+        <select name="status" required>
+          <option value="">Choose a status</option>
+          <option value="Yes">Yes, at least one track</option>
+          <option value="No">No, explicitly excluded</option>
+          <option value="Unknown">Unknown or conflicting evidence</option>
+        </select>
+      </label>
+      <label><span id="source-label">Official website</span>
+        <input type="url" name="source" required maxlength="2048" placeholder="https://" autocomplete="off">
+      </label>
+      <label><span id="details-label">Details</span>
+        <textarea name="details" maxlength="2000" rows="3"></textarea>
+      </label>
+      <p class="form-note" id="destination"></p>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button type="button" class="secondary" data-dismiss>Cancel</button>
+        <button class="primary" type="submit">Submit suggestion</button>
+      </div>
+    </form>
+    <section id="history" hidden>
+      <div class="history-intro">
+        <p>Saved in this browser. Export a suggestion to share it with a maintainer.</p>
+        <button id="import" class="secondary">Import JSON</button>
+        <input type="file" id="suggestion-file" accept=".json,application/json" hidden>
+      </div>
+      <p role="status" id="import-message" hidden></p>
+      <div id="records"></div>
+    </section>
+    <section id="receipt" hidden></section>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

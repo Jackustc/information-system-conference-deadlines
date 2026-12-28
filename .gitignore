@@ -1,0 +1,8 @@
+inbox/
+.DS_Store
+is-conference-*.json
+is-proceedings-*.json
+is-fix-*.json
+dist/
+.env
+.env.*

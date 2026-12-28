@@ -1,0 +1,135 @@
+/* Shared tools for conference lists and suggested changes. */
+:root {--star: #e39410; --star-fill:#ffbf39; --danger:#b5323e}
+[data-theme=dark] {--star:#ffca53; --star-fill:#ffca53; --danger:#ff9eaa}
+.contribute {align-self:center; height:36px; padding:0 13px; border-radius:9px; color:var(--accent); background:var(--tint)}
+.contribute:hover {box-shadow:inset 0 0 0 1px var(--accent)}
+.contribute .plus {stroke-width:2.3}
+.save .star {width:23px; height:23px; stroke-width:1.6}
+.save:hover .star,.save[aria-pressed=true] .star,#series-options [aria-pressed=true] .star {color:var(--star); fill:var(--star-fill)}
+.contribute-row,.list-actions,.list-actions button,#star-tools,.list-select,.dialog-heading,.dialog-tabs,.choices,.form-actions,
+.directory-heading,.history-intro,.record-header,.record-buttons {display:flex;align-items:center;gap:12px}
+.publication .text-button {flex:none}
+.contribute-row {justify-content:space-between; margin-top:12px}
+.contribute-row .text-button,.publication .text-button {font-weight:550}
+#star-tools {background:var(--paper); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); margin-bottom:16px; padding:12px 17px; color:var(--body); font-size:14px}
+.list-select {position:relative; max-width:48%; min-width:0; gap:9px}
+.list-select .icon {pointer-events:none; position:absolute}
+.list-select .down {right:0}
+.list-select .star {color:var(--star); fill:var(--star-fill)}
+.list-select select {appearance:none; min-width:0; border:none; text-overflow:ellipsis; background:none; padding:6px 20px 6px 26px; color:var(--ink); font:inherit; font-weight:600; cursor:pointer}
+.list-actions {margin-left:auto; gap:20px}
+.list-actions button {color:var(--accent); font-weight:500; gap:6px; white-space:nowrap}
+.list-actions .icon {width:16px;height:16px}
+.list-actions button:hover,.text-button:hover,.record-buttons :is(a,button):hover {text-decoration:underline}
+#calendar-focus {white-space:nowrap}
+.community {width:min(94%,560px); max-height:92vh; max-height:92dvh; padding:24px; overflow:auto; overscroll-behavior:contain; color:var(--body); font-size:14px}
+.community h2 {color:var(--ink); font-size:23px}
+.community h3 {color:var(--ink)}
+.community p {line-height:1.45}
+.community :where(select,input,textarea) {display:block; font:inherit; font-size:14px; font-weight:400; line-height:1.45; width:100%; min-width:0; margin-top:6px; color:var(--ink); background:var(--paper); padding:10px 12px; border-radius:9px; border:1px solid var(--control)}
+.community :where(select,input,textarea):focus-visible {outline:3px solid var(--tint); outline-offset:0; border-color:var(--accent)}
+.community select {min-height:42px}
+.community textarea {resize:vertical; min-height:82px}
+.community input::placeholder,.community textarea::placeholder {color:var(--icon)}
+.community label {display:block; margin-top:15px; min-width:0; font-size:13px; font-weight:600; color:var(--body)}
+.community button {font-weight:550}
+.community button:disabled {cursor:progress; opacity:.6}
+.dialog-heading,.directory-heading,.record-header {justify-content:space-between}
+.dialog-heading .icon-btn {margin-right:-5px}
+.dialog-heading .x {width:22px;height:22px}
+.dialog-tabs {gap:20px; border-bottom:1px solid var(--line); margin:8px 0 18px}
+.dialog-tabs button {font-size:14px; min-height:39px; color:var(--soft); border-bottom:2px solid transparent; margin-bottom:-1px; gap:6px}
+.dialog-tabs [aria-pressed=true] {border-color:var(--accent); color:var(--accent)}
+.choices {gap:3px; border-radius:11px; background:var(--hover); padding:4px}
+.choices button {font-size:13px; flex:1; height:35px; border-radius:8px; color:var(--soft)}
+.choices .icon {width:16px; height:16px}
+.choices [aria-pressed=true] {color:var(--accent); background:var(--paper); box-shadow:0 1px 4px #1f284415}
+#new-fields {display:grid; grid-template-columns:minmax(0,1fr) 116px; gap:12px}
+#new-fields label span {font-weight:400; color:var(--soft)}
+.community .form-note,.community .form-error,#import-message,.community .none {font-size:13px; margin-top:14px; color:var(--soft)}
+.form-actions {justify-content:flex-end; gap:10px; margin-top:20px}
+.community .primary,.community .secondary {min-height:39px; padding:8px 15px; border-radius:9px; font-size:14px; line-height:1.25}
+.community .primary {background:#6448dc; color:white}
+.community .primary:hover {background:#5238c7}
+.community .secondary {background:var(--paper); border:1px solid var(--control); color:var(--body)}
+.community .secondary:hover {background:var(--hover)}
+.community .form-error,.community .danger {color:var(--danger)}
+.community .danger {margin-right:auto}
+.community #remove-list {background:#b5323e}
+#editor-title+p,#list-editor>.dialog-heading+p,.history-intro p {color:var(--soft); font-size:13px; margin:4px 0 0}
+.directory-heading {margin-top:15px}
+.directory-heading label {margin:0}
+#selected-count {color:var(--accent); font-size:13px}
+#series-options {overflow:auto; max-height:clamp(155px,36vh,340px); margin-top:9px; padding-right:4px}
+#series-options button {padding:10px; display:flex; gap:11px; text-align:left; width:100%; justify-content:flex-start; border-radius:9px}
+#series-options button:hover,#series-options button:focus-visible {background:var(--hover); outline-offset:-3px}
+#series-options button[aria-pressed=true] {background:var(--page)}
+#series-options .star {color:var(--icon)}
+#series-options small {display:block; color:var(--soft); margin-top:2px; font-size:12px; font-weight:400}
+.history-intro button {white-space:nowrap}
+#records {margin-top:14px}
+.record {border-top:1px solid var(--line); padding:16px 0 13px; overflow-wrap:anywhere}
+.record-header {font-size:12px; color:var(--soft)}
+.record h3 {margin:7px 0; font-size:17px}
+.record p {font-size:13px; white-space:pre-line}
+.record-buttons {margin-top:10px; color:var(--accent); font-size:13px; gap:15px; flex-wrap:wrap}
+.record-buttons a {margin-right:auto}
+.record-buttons .icon {width:15px; height:15px}
+.record-buttons .out {margin-left:5px}
+#receipt {text-align:center; padding:12px 0 5px; overflow-wrap:anywhere}
+#receipt h3 {font-size:20px; outline:none}
+#receipt .form-actions {justify-content:center}
+.receipt-symbol {display:grid; place-content:center; width:50px; height:50px; background:var(--tint); color:var(--accent); border-radius:50%; margin:0 auto 12px}
+.receipt-symbol .icon {width:26px; height:26px}
+@media(max-width:1020px){
+  .topbar {gap:22px}
+  nav {gap:18px}
+  .settings {gap:6px}
+  .contribute {padding-inline:9px}
+}
+@media(min-width:791px) and (max-width:920px) {
+  nav {gap:14px}
+  nav .icon,.settings .sep {display:none}
+  .brand {font-size:19px}
+  .topbar {gap:13px}
+}
+@media(max-width:790px) {
+  .topbar {gap:5px 10px}
+  nav {gap:7px}
+  .contribute {padding-inline:7px; height:32px}
+  #star-tools {flex-wrap:wrap; padding:10px 14px}
+  .list-select {max-width:100%}
+  .list-actions {gap:11px}
+  .publication .text-button {padding:3px 0}
+}
+@media(max-width:590px) {
+  nav button {gap:4px; font-size:13px}
+  nav .icon {display:none}
+  .list-actions {margin:0; width:100%; justify-content:space-between}
+  .list-actions button {font-size:13px}
+  .list-select {flex:1}
+  #star-tools {gap:8px}
+  #calendar-focus {margin:0}
+  .community {padding:18px}
+  .community :where(select,input,textarea) {font-size:16px}
+  .community .form-actions {flex-wrap:wrap}
+  .community .primary,.community .secondary {font-size:13px; padding-inline:10px}
+  .community .choices .icon {display:none}
+  .choices button {font-size:12px}
+  #new-fields {grid-template-columns:minmax(0,1fr) 107px; gap:8px}
+  .dialog-tabs {gap:13px}
+  .dialog-tabs button {font-size:13px}
+}
+@media(max-width:390px){
+  nav {gap:4px}
+  nav button {font-size:12px}
+  .contribute {padding-inline:5px}
+  #saved-count {padding-inline:3px; min-width:16px}
+  #new-fields {display:block}
+  .community {padding:13px}
+  .community .choices button {font-size:11.5px}
+  .community .dialog-tabs {gap:10px}
+  .community .dialog-tabs button {font-size:12px}
+  .community .form-actions {gap:6px}
+  .community .danger {font-size:13px}
+}
