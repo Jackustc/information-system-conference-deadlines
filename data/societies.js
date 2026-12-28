@@ -17,6 +17,7 @@ globalThis.IS_EVENTS.push(...[
     ],
     "location": "Singapore",
     "country": "Singapore",
+    "city": "Singapore",
     "start": "2027-01-16",
     "end": "2027-01-17",
     "site": "https://hcais.org/hcais-winter-2027-conference-singapore",

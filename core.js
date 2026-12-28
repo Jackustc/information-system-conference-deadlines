@@ -94,14 +94,30 @@ globalThis.ISCore = (() => {
   const labels = { USA:'United States', UK:'United Kingdom', Online:'Online only' };
   const countryLabel = e => labels[e.country] || e.country || 'Location unconfirmed';
 
+  // Catalog locations start with the locality. Keep US state codes to distinguish
+  // namesakes. Use an explicit city for city-states or nonstandard venue labels.
+  function cityFor(e) {
+    if (!regionFor(e) || !e.location) return null;
+    if (e.city !== undefined) return e.city;
+    const parts = e.location.split(',').map(part => part.trim());
+    if (parts.length < 2) return null;
+    return e.country === 'USA' && parts.length > 2 ? parts.slice(0,2).join(', ') : parts[0];
+  }
+
+  function cityOption(e) {
+    const city = cityFor(e);
+    if (!city) return null;
+    return city === e.country ? city + ' (city)' : city + ', ' + e.country;
+  }
+
   function matches(e, { query, subjects, kind, proceedings, location }) {
     if (kind && kind !== e.kind || proceedings && proceedings !== e.proceedings.status) return false;
     if (subjects.size && !subjectsFor(e).some(topic => subjects.has(topic))) return false;
     if (location && location !== regionFor(e) && location !== countryLabel(e)
-        && !(location === 'Hybrid' && e.hybrid)) return false;
+        && location !== cityOption(e) && !(location === 'Hybrid' && e.hybrid)) return false;
     if (!query.trim()) return true;
     const haystack = normalize([e.short, e.name, e.year, e.kind, e.location, ...e.topics,
-      e.organizer?.name, regionFor(e), countryLabel(e), e.hybrid ? 'hybrid' : '',
+      e.organizer?.name, regionFor(e), countryLabel(e), cityFor(e), e.hybrid ? 'hybrid' : '',
       ...(e.aliases || []), ...e.deadlines.map(d => d.type)].join(' '));
     return normalize(query).trim().split(/\s+/).every(word =>
       word === 'ai' ? e.topics.includes('AI & analytics') || /\bai\b/.test(haystack) : haystack.includes(word));
@@ -117,7 +133,7 @@ globalThis.ISCore = (() => {
       const group = rank(x) - rank(y)
         || (regionFor(x) || '').localeCompare(regionFor(y) || '', 'en')
         || countryLabel(x).localeCompare(countryLabel(y), 'en')
-        || (x.location || '').localeCompare(y.location || '', 'en');
+        || (cityFor(x) || '').localeCompare(cityFor(y) || '', 'en');
       if (group) return group;
     }
     if (a.past !== b.past) return Number(a.past) - Number(b.past);
@@ -157,5 +173,6 @@ globalThis.ISCore = (() => {
       return result;
     }).join('\r\n') + '\r\n';
   }
-  return { describe, compare, matches, subjectsFor, regionFor, countryLabel, localDay, utcDay, nextCalendarDay, instant, passed, clock, countdown, calendarFile };
+  return { describe, compare, matches, subjectsFor, regionFor, countryLabel, cityFor, cityOption, normalize,
+    localDay, utcDay, nextCalendarDay, instant, passed, clock, countdown, calendarFile };
 })();

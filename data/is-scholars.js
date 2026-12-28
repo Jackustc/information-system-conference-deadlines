@@ -256,8 +256,9 @@ globalThis.IS_EVENTS.push(...[
       "name": "AIS Special Interest Group on Education",
       "source": "https://ais-siged.org/conferences/siged-iciser-2026-conference/"
     },
-    "location": "Lisbon, Portugal",
+    "location": "Lisbon, Portugal / Online",
     "country": "Portugal",
+    "hybrid": true,
     "start": "2026-12-12",
     "end": "2026-12-12",
     "site": "https://ais-siged.org/conferences/siged-iciser-2026-conference/",

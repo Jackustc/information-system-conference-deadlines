@@ -79,7 +79,7 @@ async function exercisePage() {
   click('#amcis-2027 .save');
   click('[data-nav=saved]');
   check(document.querySelectorAll('.card').length===1 && get('#amcis-2027'),'saved view');
-  choose('location','South America');
+  choose('location','São Paulo, Brazil');
   check(get('#amcis-2027') && !get('#icis-2027'),'starred location filter');
   click('[data-reset=location]');
   click('[data-nav=deadlines]');
@@ -92,10 +92,21 @@ async function exercisePage() {
   click('#location .trigger');
   get('#find-location').value='USA';
   get('#find-location').dispatchEvent(new Event('input'));
-  check(document.querySelectorAll('#location-choices button').length===1,'country lookup');
-  click('#location-choices button');
+  const usa = get('.place-country[aria-label="United States"]');
+  check(document.querySelectorAll('#location-choices .place-country').length===1 && usa,'country lookup');
+  const annArbor = usa.querySelector('.place-cities [data-option="Ann Arbor, MI, USA"]');
+  check(annArbor.getBoundingClientRect().left > usa.querySelector('button').getBoundingClientRect().left,'nested cities');
+  usa.querySelector('button').click();
   check(get('#chita-2027') && !get('#pods4h-2027') && !get('#icis-2027'),'subject and country');
   click('[data-clear]');
+  click('#location .trigger');
+  get('#find-location').value='sao paulo';
+  get('#find-location').dispatchEvent(new Event('input'));
+  check(get('.place-country[aria-label="Brazil"] .place-cities [data-option="São Paulo, Brazil"]'),'accent-insensitive city lookup');
+  get('#find-location').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  check(get('#amcis-2027') && get('[data-reset=location]').textContent.includes('São Paulo, Brazil'),'Enter selects the city');
+  choose('location','Seattle, WA, USA');
+  check(get('#informs-2027') && get('#cist-2027') && get('#isms-2027') && !get('#icis-2027'),'one host city');
   choose('location','Hybrid');
   check(get('#worldcist-2027') && !get('#miw-2027'),'hybrid meetings');
   choose('location','Online only');
@@ -142,11 +153,16 @@ async function exercisePage() {
   choose('sort','location');
   click('[data-view=grid]');
   check(get('#cards.grid .location-group') && get('#amcis-2026'),'grouped grid and archive');
+  const haikou = get('#cswim-2026').closest('.city-group');
+  check(haikou.getAttribute('aria-label')==='Haikou, China' && haikou.contains(get('#cweist-2026')),'one group for both Haikou labels');
+  check(get('#cist-2027').closest('.city-group').querySelector('h4').textContent.includes('Seattle, WA'),'US city heading');
+  check(!get('#miw-2027').closest('.city-group') && !get('#wise-2027').closest('.city-group'),'no artificial cities');
+  check(document.querySelectorAll('.card').length===Number(get('#total').textContent),'grouped grid count');
   choose('sort','name');
   click('[data-view=list]');
   click('[data-nav=calendar]');
-  choose('location','United States');
-  check(!get('[aria-label*="HCAIS Winter"]') && get('[data-group-location]').hidden,'calendar geography');
+  choose('location','Madison, WI, USA');
+  check(get('#wisconsin-ai-2027') && !get('[aria-label*="HCAIS Winter"]') && get('[data-group-location]').hidden,'calendar geography');
   click('[data-reset=location]');
   click('[aria-label="Next month"]');
   click('[data-day="2027-01-15"]');
@@ -307,9 +323,14 @@ try {
   await send('Page.navigate',{url:new URL('../index.html', import.meta.url).href});
   await ready();
   const count = await evaluate(`(${exercisePage})()`);
+  await evaluate("document.querySelector('#location .trigger').click()");
   for(const width of [1440,1024,820,640,412,390,320]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:width<600});
     assert.equal(await evaluate('document.body.scrollWidth'),width,'overflow at '+width);
+    assert.ok(await evaluate(`(() => {
+      const rect=document.querySelector('#location-menu').getBoundingClientRect();
+      return rect.width>0 && rect.left>=0 && rect.right<=innerWidth;
+    })()`),'location menu at '+width);
   }
   await send('Page.reload');
   await delay(220);

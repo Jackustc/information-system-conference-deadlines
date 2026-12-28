@@ -459,6 +459,7 @@ globalThis.IS_EVENTS.push(...[
     ],
     "location": "Singapore",
     "country": "Singapore",
+    "city": "Singapore",
     "start": "2027-05-09",
     "end": "2027-05-11",
     "site": "https://event.ntu.edu.sg/3rd-Intl-Conf-IP-AI-2027-NBS",

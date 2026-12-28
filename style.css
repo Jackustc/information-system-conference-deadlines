@@ -108,7 +108,17 @@ input:checked+.slider:before {transform:translateX(15px)}
 .menu [aria-pressed=true] .icon {visibility:visible}
 .menu small {display:block; font-size:12px; color:var(--soft); padding:10px; border-top:1px solid var(--line); width:224px}
 #subjects .menu {min-width:240px}
-#location .menu {min-width:max(100%,232px)}
+#location .menu {display:flex; flex-direction:column; width:min(316px,92vw); max-height:clamp(260px,57vh,500px); overflow:hidden}
+#location .menu>button,#location .place-search {flex:none}
+#location-choices {overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:3px}
+#location-choices button:focus-visible {outline-offset:-2px}
+#location-choices .place-shortcuts {display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px}
+#location-choices .place-shortcuts button {width:auto; font-size:12px; padding:6px 9px; border:1px solid var(--line); border-radius:16px}
+#location-choices .place-shortcuts .icon {display:none}
+#location-choices [aria-pressed=true] {background:var(--tint); border-color:var(--accent)}
+#location-choices .place-country>button {font-weight:650; padding-block:7px}
+#location-choices .place-cities {margin:0 0 4px 16px; border-left:1px solid var(--control); padding-left:7px}
+#location-choices .place-cities button {padding-block:7px; font-size:13px}
 #location .place-search {display:flex; align-items:center; gap:7px; margin:3px 3px 10px; padding:7px 8px; border:1px solid var(--line); border-radius:7px}
 #location .place-search input {width:100%; min-width:0; font-size:13px; font-weight:400; outline:none}
 #location .place-search:focus-within {border-color:var(--accent)}
@@ -140,6 +150,14 @@ h2 {font-size:21px; font-weight:660; line-height:1.25}
 .location-group span,.location-group small {font-size:13px; letter-spacing:0; color:var(--soft); font-weight:500}
 .location-group span {padding-left:9px; border-left:1px solid var(--control)}
 .location-group small {margin-left:auto}
+.city-group {grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-left:8px; padding-left:18px; border-left:2px solid var(--line); min-width:0}
+.city-group h4 {grid-column:1/-1; display:flex; align-items:center; gap:7px; color:var(--body); font-size:15px; font-weight:620}
+.city-group h4 span {font-size:12px; color:var(--soft); font-weight:500}
+@media(min-width:791px) {
+  .grid .city-group {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid .city-group:has(>.card:only-of-type) {grid-column:auto; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr}
+  .grid .city-group:has(>.card:only-of-type .expanded:not([hidden])) {grid-column:1/-1}
+}
 .card,.calendar-wrap,.empty {background:var(--paper); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow); min-width:0}
 .card {transition:border-color .15s}
 .card:hover {border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
@@ -352,6 +370,8 @@ dialog p {font-size:14px; line-height:1.6; margin-top:8px}
   .filters .trigger .icon:first-child {width:16px}
   .filters .trigger .icon.down {margin-left:auto; width:13px}
   #location .menu {left:auto; right:0}
+  #location .place-search input {font-size:16px}
+  .city-group {margin-left:6px; padding-left:10px}
   .location-group {font-size:15px; gap:6px}
   .location-group span,.location-group small {font-size:12px}
   .toggle {margin:4px 0 0; font-size:13px; width:max-content}

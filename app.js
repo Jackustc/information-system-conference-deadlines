@@ -72,10 +72,15 @@ const subjects = unique(events.flatMap(C.subjectsFor));
 const zones = { source: 'Source time', local: 'My time', utc: 'UTC' };
 const orders = { deadline:'Nearest deadline', date:'Event date', name:'Name (A–Z)', location:'Group by location' };
 const regions = unique(events.map(C.regionFor).filter(Boolean));
-const countries = unique(events.filter(C.regionFor).map(C.countryLabel));
 const formats = ['Hybrid','Online only','Location unconfirmed'];
-const locationSections = [['Regions',regions],['Other options',formats],['Countries',countries]];
-const countryCodes = new Map(events.filter(C.regionFor).map(e=>[C.countryLabel(e),e.country]));
+const countryIndex = new Map();
+for (const e of events.filter(C.regionFor)) {
+  const country = C.countryLabel(e);
+  if (!countryIndex.has(country)) countryIndex.set(country,{code:e.country, cities:new Map()});
+  const city = C.cityFor(e);
+  if (city) countryIndex.get(country).cities.set(city,C.cityOption(e));
+}
+const countries = unique([...countryIndex.keys()]);
 const menus = {
   subjects: ['layers','All subjects',subjects],
   location: ['pin','Location',[]],
@@ -91,15 +96,28 @@ function isSelected(key, value) {
 }
 
 function locationChoices(query = '') {
-  const term = query.trim().toLowerCase().replaceAll('.','');
-  const options = locationSections.map(([heading,values]) => {
-    const matched = values.filter(value => [value, countryCodes.get(value)]
-      .some(name=>name?.toLowerCase().includes(term)));
-    if (!matched.length) return '';
-    return `<div class="menu-label">${heading}</div>` + matched.map(value =>
-      `<button data-option="${esc(value)}" aria-pressed="${isSelected('location',value)}">${esc(value)}${icon('check')}</button>`).join('');
+  const plain = text => C.normalize(text).replaceAll('.','').replaceAll(',','').trim();
+  const term = plain(query);
+  const matches = label => plain(label).includes(term);
+  const option = (value, label=value, context=false) =>
+    `<button data-option="${esc(value)}" ${context?'data-context':''} aria-pressed="${isSelected('location',value)}">${esc(label)}${icon('check')}</button>`;
+  const shortcuts = [regions,formats].map(values => {
+    const buttons = values.filter(matches).map(v=>option(v)).join('');
+    return buttons ? `<div class="place-shortcuts">${buttons}</div>` : '';
   }).join('');
-  return options || '<small>No matching locations. Use the main search for a city.</small>';
+  const places = countries.map(country => {
+    const {code,cities} = countryIndex.get(country);
+    const countryMatch = matches(country) || matches(code);
+    const visible = unique([...cities.keys()]).filter(city =>
+      countryMatch || matches(city) || matches(cities.get(city)));
+    if (!countryMatch && !visible.length) return '';
+    return `<div class="place-country" role="group" aria-label="${esc(country)}">
+      ${option(country,country,!countryMatch)}
+      <div class="place-cities">${visible.map(city=>option(cities.get(city),city)).join('')}</div>
+    </div>`;
+  }).join('');
+  const hierarchy = places ? `<div class="menu-label">Countries &amp; cities</div>${places}` : '';
+  return (shortcuts + hierarchy) || '<small>No matching locations.</small>';
 }
 
 function buildMenu(key) {
@@ -124,14 +142,20 @@ function buildMenu(key) {
       return `<button data-option="${esc(v)}" aria-pressed="${selected}">
         ${key === 'subjects' && v ? `<span class="dot ${topicColors[v]}"></span>` : ''}${esc(caption)}${icon('check')}</button>`;
     }).join('')}
-    ${key==='location' ? `<label class="place-search">${icon('search')}<input type="search" id="find-location" aria-label="Find a region or country" placeholder="Find region or country" autocomplete="off"></label>
+    ${key==='location' ? `<label class="place-search">${icon('search')}<input type="search" id="find-location" aria-label="Find a city, country or region" placeholder="Find a city, country or region" autocomplete="off"></label>
       <div id="location-choices">${locationChoices()}</div>` : ''}
     ${key==='zone' ? `<small>My time uses ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}. Dates without a confirmed cutoff stay as published.</small>` : ''}
     </div>`;
   if (key === 'location') {
-    $('#find-location').oninput = ev => $('#location-choices').innerHTML = locationChoices(ev.target.value);
+    $('#find-location').oninput = ev => {
+      $('#location-choices').innerHTML = locationChoices(ev.target.value);
+      $('#location-choices').scrollTop = 0;
+    };
     $('#find-location').onkeydown = ev => {
-      if (ev.key === 'Enter') $('#location-choices [data-option]')?.click();
+      if (ev.key === 'Enter' && !ev.isComposing) {
+        ev.preventDefault();
+        $('#location-choices [data-option]:not([data-context])')?.click();
+      }
     };
   }
 }
@@ -387,10 +411,21 @@ function groupedCards(rows, now) {
   }
   return [...groups].map(([country, group]) => {
     const region = C.regionFor(group[0].event);
-    return `<h3 class="location-group">${icon('pin')}${esc(country)}
+    const heading = `<h3 class="location-group">${icon('pin')}${esc(country)}
       ${region ? `<span>${esc(region)}</span>` : ''}
-      <small>${group.length} ${group.length===1?'event':'events'}</small></h3>`
-      + group.map(row=>card(row,now)).join('');
+      <small>${group.length} ${group.length===1?'event':'events'}</small></h3>`;
+    if (!region) return heading + group.map(row=>card(row,now)).join('');
+    const cities = new Map();
+    for (const row of group) {
+      const city = C.cityFor(row.event) || 'City unconfirmed';
+      if (!cities.has(city)) cities.set(city,[]);
+      cities.get(city).push(row);
+    }
+    return heading + [...cities].map(([city, editions]) =>
+      `<section class="city-group" aria-label="${esc(city)}, ${esc(country)}">
+        <h4>${esc(city)}${editions.length>1 ? `<span>${editions.length}</span>` : ''}</h4>
+        ${editions.map(row=>card(row,now)).join('')}
+      </section>`).join('');
   }).join('');
 }
 
@@ -470,6 +505,7 @@ document.addEventListener('click', ev => {
         if (menu.id === 'location') {
           $('#find-location').value = '';
           $('#location-choices').innerHTML = locationChoices();
+          $('#location-choices').scrollTop = 0;
         }
         btn.setAttribute('aria-expanded','true');
         btn.nextElementSibling.hidden = false;

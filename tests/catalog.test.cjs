@@ -79,6 +79,10 @@ function checkEvent(e, label) {
   for (const topic of e.topics) assert.ok(topics.has(topic), label + ' unknown subject ' + topic);
   if ('aliases' in e) strings(e.aliases, label + ' aliases');
   if ('note' in e) nonempty(e.note, label + ' note');
+  if ('city' in e && e.city !== null) {
+    nonempty(e.city, label + ' city');
+    assert.ok(ISCore.regionFor(e) && e.location, label + ' a city requires a host country and location');
+  }
   if (e.location !== null) nonempty(e.location, label + ' location');
   if (e.location === null) assert.equal(e.country, null, label + ' unconfirmed location');
   else if (e.location === 'Online') assert.equal(e.country, 'Online', label);
@@ -173,6 +177,28 @@ test('each edition has exactly one geography, with hybrid as an extra filter', (
   assert.ok(select('Hybrid').some(e=>e.id==='worldcist-2027'));
   assert.ok(select('South Africa').some(e=>e.id==='worldcist-2027'));
   assert.ok(select('Location unconfirmed').some(e=>e.id==='wise-2027'));
+});
+
+test('each city filter selects only its host city, including hybrid and archived editions', () => {
+  const select = location => catalog.filter(e => ISCore.matches(e,{query:'',subjects:new Set(),location}));
+  for (const value of new Set(catalog.map(ISCore.cityOption).filter(Boolean))) {
+    const selected = select(value);
+    assert.deepEqual(selected,catalog.filter(e=>ISCore.cityOption(e)===value),value);
+    assert.equal(new Set(selected.map(e=>e.country)).size,1,value);
+  }
+  for (const id of ['cswim-2026','cweist-2026']) assert.ok(select('Haikou, China').some(e=>e.id===id));
+  for (const id of ['worldcist-2027','waim-2027']) assert.ok(select('Cape Town, South Africa').some(e=>e.id===id));
+  assert.ok(select('Singapore (city)').some(e=>e.id==='hcais-winter-2027'));
+  assert.ok(select('Hybrid').some(e=>e.id==='iciser-2026'));
+  for (const e of catalog.filter(e=>!ISCore.regionFor(e))) assert.equal(ISCore.cityOption(e), null, e.id);
+});
+
+test('city names keep US states and never infer a city from a country alone', () => {
+  const us = {country:'USA',location:'Springfield, IL, USA / Online'};
+  assert.equal(ISCore.cityOption(us),'Springfield, IL, USA');
+  assert.notEqual(ISCore.cityOption(us),ISCore.cityOption({...us,location:'Springfield, MA, USA'}));
+  assert.equal(ISCore.cityOption({country:'Canada',location:'Canada'}),null);
+  assert.equal(ISCore.cityOption({country:'Canada',location:'Ontario, Canada',city:null}),null);
 });
 
 test('ambiguous searches can find the separate workshops and university events', () => {
