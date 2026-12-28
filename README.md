@@ -54,6 +54,18 @@ Opening **Calendar** from **Starred** shows deadlines from the active list. Togg
 
 Lists, preferences and submission history stay in browser storage. The public website, offline copy and local server use separate storage. Other pages on the same origin may have access to the same storage. Keep using the same browser and site to return to your lists. Use separate browser profiles for different people on a shared device.
 
+## Visitor statistics
+
+Select the page view count in the [footer](https://jackustc.github.io/information-system-conference-deadlines/#site-footer). **By country** shows total visits, page views and the latest local visit date. **By day** shows totals grouped by each visitor’s local calendar day. **Daily totals CSV** exports those dates, visits and page views. A visit that crosses midnight counts on the day it started. Its later page views count on the day they occur.
+
+Each page load or refresh adds a view. Browsing filters, changing layouts and opening the map leave the count unchanged. A change of browser time zone or 30 minutes between loads starts a new visit. The browser remembers only its previous zone and page load time for this purpose. Visits are approximate. Storage restrictions, blocked requests, automated traffic and service quotas can affect the counts.
+
+The browser sends a time zone and a new-visit flag to Google Apps Script. The script groups time zones by country before returning counts. A time zone is only an estimate of country. Unknown zones use UTC and have no pin. The public API and CSV exclude individual times, browser time zones and cities. Each map point is fixed for the country. The map uses [Natural Earth land outlines and country label positions](https://www.naturalearthdata.com/) with [IANA time zone data](https://www.iana.org/time-zones) from tzdb 2026f for country codes and fallback points.
+
+The owner’s restricted Google Sheet contains one row per view. For each visit start it records the precise local time with UTC offset and the corresponding UTC time. It stores no IP addresses, names, user IDs, search terms or starred conferences. Only the owner can download the private log using **File → Download → Comma-separated values (.csv)** in Sheets. Keep the Sheet restricted. The public repository and offline archive contain no visitor logs, spreadsheet links or credentials.
+
+Run `node server.mjs` and open the [local footer](http://127.0.0.1:8765/#site-footer) for an isolated preview. Restarting the server resets the preview. Offline files and mirrors never contact the hosted counter. See [counter maintenance](counter/README.md) for details on rebuilding the hosted script.
+
 ## Submit and review changes
 
 Open **Contribute** for a new conference or workshop. For an existing edition, open **Details** and choose **Verify proceedings** or **Suggest a fix**. Include an official URL or the affected link. For publication evidence, choose Yes, No or Unknown and describe any track restrictions. Avoid including private information.
@@ -129,4 +141,4 @@ node --test
 node tests/browser.mjs
 ```
 
-The first command checks the catalog, link structure, date rules, time zones, filtering, sorting, iCalendar output, conference lists and local collection. It does not check live URL availability. The browser test uses an existing Chrome installation, an isolated temporary profile, a fixed test date and a temporary local inbox. On other systems set `CHROME_PATH` to an existing Chrome executable. It checks ten screen widths in card view and seven in list view, rating sources, subject selection, list editing, calendar focus, contribution forms, export, import and inbox delivery. Tests leave the real inbox untouched. The production app uses the device clock.
+The first command checks the catalog, link structure, date rules, time zones, filtering, sorting, iCalendar output, conference lists, local collection, country aggregation, timestamp handling and the Apps Script with simulated Google services. It does not check live URL availability. The browser test uses an existing Chrome installation, an isolated temporary profile, a fixed test date and a temporary local inbox. On other systems set `CHROME_PATH` to an existing Chrome executable. It checks ten screen widths in card view and seven in list view, rating sources, subject selection, list editing, calendar focus, contribution forms, export, import, inbox delivery, the visitor map and daily CSV. Tests leave the real inbox untouched. The production app uses the device clock.

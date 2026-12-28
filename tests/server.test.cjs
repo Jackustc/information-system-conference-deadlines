@@ -14,11 +14,11 @@ const example = {
 };
 
 // Each test gets a private scratch directory and an OS-assigned loopback port.
-async function start(t) {
+async function start(t, options = {}) {
   const {createServer} = await import('../server.mjs');
   const dir = fs.mkdtempSync(join(tmpdir(), 'is-deadlines-test-'));
   const inbox = join(dir, 'inbox');
-  const server = createServer({inbox});
+  const server = createServer({inbox, ...options});
   t.after(async () => {
     if (server.listening) await new Promise(resolve => server.close(resolve));
     fs.rmSync(dir, {recursive: true, force: true});
@@ -126,4 +126,49 @@ test('an unavailable inbox never produces a false delivery receipt', async t => 
   assert.equal(result.status, 500);
   assert.equal(JSON.parse(result.text).id, undefined);
   assert.equal(fs.readFileSync(inbox, 'utf8'), 'Existing file');
+});
+
+test('the preview counts page views separately from visits with only country totals and local days', async t => {
+  const privateRows = [];
+  const {send, origin, inbox} = await start(t, {
+    clock: () => new Date('2026-12-28T15:01:02.003Z'),
+    recordVisit: visit => privateRows.push(visit)
+  });
+  const report = async () => JSON.parse((await send('/api/visits')).text);
+  const record = (data, from = origin) => send('/api/visits', 'POST', JSON.stringify(data),
+    {origin: from, 'content-type': 'application/json'});
+  assert.deepEqual(await report(), {rows:[], daily:[]});
+  assert.equal((await record({zone:'Asia/Tokyo', newVisit:true}, 'https://example.org')).status, 403);
+  assert.equal((await record({zone:'Asia/Tokyo', newVisit:1})).status, 400);
+  assert.equal((await record(null)).status, 400);
+  assert.deepEqual(await report(), {rows:[], daily:[]});
+  for (const zone of ['America/New_York', 'Asia/Tokyo', 'UTC']) {
+    assert.equal((await record({zone, newVisit:true})).status, 200);
+  }
+  await record({zone:'Asia/Tokyo', newVisit:false});
+  await record({zone:'Asia/Tokyo', newVisit:true});
+  await record({zone:'untrusted input', newVisit:true, note:'Discard this'});
+  const totals = await report();
+  assert.deepEqual(totals, {
+    rows: [
+      {country:'US', lastVisit:'2026-12-28', views:1, visits:1},
+      {country:'JP', lastVisit:'2026-12-29', views:3, visits:2},
+      {country:null, lastVisit:'2026-12-28', views:2, visits:2}
+    ],
+    daily: [
+      {date:'2026-12-28', views:3, visits:3},
+      {date:'2026-12-29', views:3, visits:2}
+    ]
+  });
+  assert.equal(privateRows.length, 5);
+  assert.deepEqual(privateRows[0], {zone:'America/New_York',
+    local:'2026-12-28T10:01:02.003-05:00', utc:'2026-12-28T15:01:02.003Z'});
+  assert.equal(privateRows.at(-1).zone, 'Unknown');
+  assert.deepEqual(await report(), totals, 'reading totals never increments views');
+  assert.deepEqual(JSON.parse((await send('/api/visits?details=true&format=csv')).text), totals);
+  for (const url of ['/api/visits.csv','/api/visits/private','/counter/visits.mjs','/visits.csv'])
+    assert.equal((await send(url)).status, 404);
+  assert.equal((await send('/visitor-map.svg')).status, 200);
+  assert.equal((await send('/visitor-countries.json')).status, 200);
+  assert.ok(!fs.existsSync(inbox));
 });

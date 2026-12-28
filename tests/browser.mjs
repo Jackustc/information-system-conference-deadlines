@@ -109,6 +109,8 @@ async function exercisePage() {
   };
   check(get('#amcis-2027') && !get('#icis-2026'),'initial view');
   check(get('.headline p em').textContent==='upcoming submission deadlines, counting down','short subtitle');
+  check(get('#coverage').textContent.endsWith('.') && get('#view-counter').hidden,'offline footer without tracking');
+  check(!get('#download-stats'),'no detailed visitor download in the shared page');
   checkBlocks(['icis-2027','hicss-2027','chita-2027','cist-2027','informs-2027','scecr-2027','wise-2027'],
     ['hcais-winter-2027','wisconsin-ai-2027','bigai-mit-2027','bizai-2027','aim-2027','bu-platforms-2027'],
     ['aom-2027','www-2027','wopa-2027',
@@ -364,7 +366,8 @@ async function exercisePage() {
   return document.querySelectorAll('.card').length;
 }
 const inbox = join(profile,'review-inbox');
-const server = createServer({inbox});
+// At this instant New York and Los Angeles share a local date, but Tokyo is a day ahead.
+const server = createServer({inbox, clock: () => new Date('2026-12-28T15:00:00Z')});
 
 async function checkHandoff() {
   // Capture the actual export in memory so the user's Downloads folder stays untouched.
@@ -416,6 +419,77 @@ async function checkHandoff() {
   assert.equal(result,1);
   assert.deepEqual(readdirSync(inbox),[exported.id+'.json']);
   assert.deepEqual(JSON.parse(readFileSync(join(inbox,exported.id+'.json'),'utf8')),exported);
+}
+async function checkVisitorMap() {
+  const state = async views => {
+    for(let n=0;n<80;n++) {
+      const values = await evaluate(`(() => {
+        const read = s => document.querySelector(s)?.textContent;
+        if (document.querySelector('#view-counter')?.hidden || read('#map-views')!=='${views}') return null;
+        return [read('#view-total'),read('#map-visits'),document.querySelectorAll('#visit-points circle').length];
+      })()`);
+      if (values) return values;
+      await delay(50);
+    }
+    throw Error('Missing page views: '+views);
+  };
+  assert.deepEqual(await state(1), ['1 page view','1',1]);
+  assert.ok(await evaluate(`document.querySelector('#coverage').nextElementSibling.id==='view-counter'`));
+  await evaluate(`document.querySelector('[data-view=list]').click();
+    document.querySelector('[data-subject="Health IS"]').click();
+    document.querySelector('#view-counter').click()`);
+  assert.ok(await evaluate(`document.querySelector('#visitor-map').open &&
+    document.querySelector('#map-rows td').textContent==='United States'`));
+  assert.equal(await evaluate("document.querySelector('#map-rows td:nth-child(2)').textContent"),
+    'Dec 28, 2026', 'last visit shows only the local date');
+  assert.ok(await evaluate("document.querySelector('#download-daily[download]')?.offsetWidth > 0"),
+    'daily CSV download is visible');
+  for(const width of [1024,390,320]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height:740,deviceScaleFactor:1,mobile:width<500});
+    assert.ok(await evaluate(`['footer','#visitor-map'].every(s=>{
+      const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth;
+    })`),'map and counter fit at '+width);
+  }
+  await evaluate("document.querySelector('#visitor-map button').click()");
+  assert.equal(await evaluate("document.querySelector('#visitor-map').open"), false);
+  await send('Page.reload');
+  assert.deepEqual(await state(2), ['2 page views','1',1], 'reloading counts a view within one visit');
+  await send('Emulation.setTimezoneOverride',{timezoneId:'Asia/Tokyo'});
+  await send('Page.reload');
+  assert.deepEqual(await state(3), ['3 page views','2',2], 'separate country marker');
+  assert.ok(await evaluate("document.querySelector('#map-rows').textContent.includes('Japan')"));
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+    Date.now = () => Date.parse('2026-12-28T15:31:00Z');
+  `});
+  await send('Page.reload');
+  assert.deepEqual(await state(4), ['4 page views','3',2], 'inactivity starts a new visit');
+  await send('Emulation.setTimezoneOverride',{timezoneId:'America/Los_Angeles'});
+  await send('Page.reload');
+  assert.deepEqual(await state(5), ['5 page views','4',2], 'a third time zone adds a visit but no extra US pin');
+  await evaluate("document.querySelector('#view-counter').click()");
+  assert.deepEqual(await evaluate(`Object.fromEntries([...document.querySelectorAll('#map-rows tr')]
+    .map(row => [row.cells[0].textContent, row.cells[1].textContent]))`), {
+    'United States':'Dec 28, 2026', 'Japan':'Dec 29, 2026'
+  }, 'only countries and the last local day appear on the map');
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('#visitor-map a[download]')].map(a => a.id)`),
+    ['download-daily'], 'the visitor map only offers daily totals');
+  assert.deepEqual(await evaluate(`(() => {
+    document.querySelector('[aria-controls="daily-table"]').click();
+    if (!document.querySelector('#locations-table').hidden || document.querySelector('#daily-table').hidden) return [];
+    return [...document.querySelectorAll('#daily-rows tr')].map(tr=>[...tr.cells].map(td=>td.textContent));
+  })()`), [['Dec 29, 2026','2','2'],['Dec 28, 2026','2','3']]);
+  // Read the generated CSV in memory, without visiting an external URL or saving a file.
+  const csv = await evaluate(`(async () => {
+    const link = document.querySelector('#download-daily[download]');
+    if (link.protocol !== 'blob:') throw Error('Expected a local CSV blob');
+    return (await fetch(link.href)).text();
+  })()`);
+  const [header, ...days] = csv.trim().split(/\r?\n/);
+  assert.equal(header, 'Local date,Visits,Page views');
+  assert.deepEqual(days.sort(), ['2026-12-28,2,3','2026-12-29,2,2'],
+    'one CSV row per local day across all time zones, without location or time details');
+  assert.ok(await evaluate(`performance.getEntriesByType('resource').every(r =>
+    r.name.startsWith('blob:') || r.name.startsWith(location.origin+'/'))`), 'no external counter requests from local review');
 }
 try {
   const {targetId}=await send('Target.createTarget',{url:'about:blank'});
@@ -475,8 +549,9 @@ try {
   await evaluate(`document.querySelector('nav [data-contribute]').click();
     document.querySelector('[data-page=history]').click()`);
   await checkHandoff();
+  await checkVisitorMap();
   assert.deepEqual(failures,[]);
-  console.log('Passed browser checks for '+count+' editions, three blocks, UTD rankings, 10 card widths, 7 list widths, tier sources, subjects, time zones, star lists, offline contributions and inbox delivery.');
+  console.log('Passed browser checks for '+count+' editions, three blocks, UTD rankings, 10 card widths, 7 list widths, tier sources, subjects, time zones, star lists, offline contributions, inbox delivery and the local visitor map.');
 } finally {
   if (server.listening) { server.close(); server.closeAllConnections(); }
   child.kill();

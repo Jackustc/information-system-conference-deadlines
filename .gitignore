@@ -6,3 +6,6 @@ is-fix-*.json
 dist/
 .env
 .env.*
+
+# Private statistics exports
+IS Deadlines*visitor log*.csv

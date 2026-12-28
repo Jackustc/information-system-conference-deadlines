@@ -7,20 +7,26 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { execFile } from 'node:child_process';
 import './contributions.js';
+import {createCounter} from './counter/visits.mjs';
 
 const entry = fileURLToPath(import.meta.url);
 const root = dirname(entry);
 const maxBytes = 16 * 1024;
 const types = {
-  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml'
+  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+  '.json': 'application/json'
 };
 const dataFiles = readdirSync(join(root, 'data'), {withFileTypes: true})
   .filter(f => f.isFile() && /^[\w-]+\.js$/.test(f.name))
   .map(f => 'data/' + f.name);
 const assets = new Set([
   'index.html', 'style.css', 'mark.svg', 'campus.svg', 'core.js', 'app.js',
-  'community.css', 'community.js', 'contributions.js', 'stars.js', 'placement.js', ...dataFiles
+  'community.css', 'community.js', 'contributions.js', 'stars.js', 'placement.js',
+  'visitors.js', 'visitor-map.svg', 'visitor-countries.json', ...dataFiles
 ]);
+
+// Map browser zones to country codes before exposing any aggregates.
+const zones = JSON.parse(readFileSync(join(root, 'counter', 'zones.json'), 'utf8'));
 
 // The data files wrap strict JSON to support file://. Read just the array.
 const events = dataFiles.flatMap(file => {
@@ -50,7 +56,7 @@ function save(inbox, record) {
   }
 }
 
-async function collect(req, res, inbox) {
+async function readJson(req, res) {
   if (req.headers.origin !== 'http://' + req.headers.host) {
     return reply(res, 403, {error: 'Same-origin requests only.'});
   }
@@ -58,7 +64,7 @@ async function collect(req, res, inbox) {
     return reply(res, 415, {error: 'Send application/json.'});
   }
 
-  const tooLarge = () => reply(res, 413, {error: 'Suggestion exceeds 16 KiB.'});
+  const tooLarge = () => reply(res, 413, {error: 'Request exceeds 16 KiB.'});
   if (Number(req.headers['content-length']) > maxBytes) return tooLarge();
   const chunks = [];
   let size = 0;
@@ -70,10 +76,18 @@ async function collect(req, res, inbox) {
     }
     chunks.push(chunk);
   }
-  let record;
   try {
     const body = new TextDecoder('utf-8', {fatal: true}).decode(Buffer.concat(chunks));
-    record = globalThis.ISContributions.validate(JSON.parse(body), events);
+    return JSON.parse(body);
+  } catch {
+    return reply(res, 400, {error: 'Invalid JSON.'});
+  }
+}
+
+function collect(data, res, inbox) {
+  let record;
+  try {
+    record = globalThis.ISContributions.validate(data, events);
     if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(record.id)) throw new Error();
   } catch {
     return reply(res, 400, {error: 'Invalid suggestion.'});
@@ -82,7 +96,9 @@ async function collect(req, res, inbox) {
   return reply(res, status, status === 409 ? {error: 'Suggestion ID already in use.'} : {id: record.id});
 }
 
-export function createServer({inbox = join(root, 'inbox')} = {}) {
+export function createServer({inbox = join(root, 'inbox'), clock = () => new Date(), recordVisit} = {}) {
+  // Preview only. A fresh server starts with no traffic, including after tests.
+  const counter = createCounter(zones, recordVisit);
   return httpServer(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -94,10 +110,17 @@ export function createServer({inbox = join(root, 'inbox')} = {}) {
     }
     const route = req.url.split('?')[0];
     try {
-      if (route === '/api/suggestions' && req.method === 'POST') {
-        return await collect(req, res, inbox);
+      if (req.method === 'POST' && (route === '/api/suggestions' || route === '/api/visits')) {
+        const data = await readJson(req, res);
+        if (res.writableEnded) return;
+        if (route === '/api/suggestions') return collect(data, res, inbox);
+        if (typeof data?.zone !== 'string' || typeof data?.newVisit !== 'boolean')
+          return reply(res, 400, {error: 'Invalid page view.'});
+        counter.record(data, clock());
+        return reply(res, 200, counter.report());
       }
       if (req.method !== 'GET') return reply(res, 405, {error: 'Method not allowed.'});
+      if (route === '/api/visits') return reply(res, 200, counter.report());
       if (route === '/api/suggestions/info') return reply(res, 200, {version: 1});
       const name = route === '/' ? 'index.html' : route.slice(1);
       if (!assets.has(name)) return reply(res, 404, {error: 'Not found.'});

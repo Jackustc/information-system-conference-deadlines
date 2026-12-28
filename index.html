@@ -29,6 +29,7 @@
   <script defer src="contributions.js"></script>
   <script defer src="app.js"></script>
   <script defer src="community.js"></script>
+  <script defer src="visitors.js" data-counter="https://script.google.com/macros/s/AKfycbwCEd2NAwx70a5G8hdrajLjo1PUSSS79Gg2omm6FTTRH9IBRJeeGzVKb4lmCrN7z8UoCA/exec"></script>
 </head>
 <body>
   <header>
@@ -104,14 +105,44 @@
       <div id="more"></div>
     </section>
     <noscript>Enable JavaScript to load the local event catalog.</noscript>
-    <footer>
-      <span id="coverage"></span>
+    <footer id="site-footer">
+      <div class="coverage-line">
+        <span id="coverage"></span>
+        <button type="button" id="view-counter" aria-haspopup="dialog" aria-controls="visitor-map" title="View visits by country" hidden>
+          <i data-icon="globe"></i><span id="view-total"></span>
+        </button>
+      </div>
       <div class="resources">
         <a href="https://github.com/Jackustc/information-system-conference-deadlines" id="repository" target="_blank" rel="noopener noreferrer">GitHub <i data-icon="out"></i></a>
         <button id="about"><i data-icon="info"></i>About the data</button>
       </div>
     </footer>
   </main>
+  <dialog id="visitor-map" aria-labelledby="map-title" aria-describedby="map-note">
+    <form method="dialog"><button class="icon-btn" aria-label="Close visitor map"><i data-icon="x"></i></button></form>
+    <h2 id="map-title">Visitor map</h2>
+    <div class="preview-label" hidden>Local preview · Counts reset when the server restarts.</div>
+    <div class="map-totals">
+      <span>Page views <b id="map-views"></b></span>
+      <span>Visits <b id="map-visits"></b></span>
+      <a id="download-daily" download="is-deadlines-daily.csv" title="Download daily totals as CSV"><i data-icon="download"></i>Daily totals CSV</a>
+    </div>
+    <svg id="visit-points" viewBox="0 0 720 360" aria-hidden="true"></svg>
+    <div class="map-switch" role="group" aria-label="View visitor totals">
+      <button type="button" aria-pressed="true" aria-controls="locations-table">By country</button>
+      <button type="button" aria-pressed="false" aria-controls="daily-table">By day</button>
+    </div>
+    <table id="locations-table" aria-label="Totals by country">
+      <thead><tr><th scope="col">Country</th><th scope="col">Last visit</th><th scope="col">Visits</th><th scope="col">Views</th></tr></thead>
+      <tbody id="map-rows"></tbody>
+    </table>
+    <table id="daily-table" aria-label="Daily visitor totals" hidden>
+      <thead><tr><th scope="col">Local date</th><th scope="col">Visits</th><th scope="col">Views</th></tr></thead>
+      <tbody id="daily-rows"></tbody>
+    </table>
+    <p id="map-note">Each pin represents a country estimated from browser time zones. Dates follow each visitor’s local day. A new visit starts when the time zone changes or after 30 minutes without a page load.</p>
+    <p id="map-privacy">Only the site owner can access individual visit times and time zones.</p>
+  </dialog>
   <dialog id="tier-guide" aria-labelledby="tier-title">
     <form method="dialog"><button class="icon-btn" aria-label="Close"><i data-icon="x"></i></button></form>
     <h2 id="tier-title">What counts as top tier?</h2>
@@ -141,6 +172,8 @@
     <p>Yes means there is evidence for at least one track. No requires an explicit exclusion. Unknown means publication is unconfirmed. Check the linked policy for exceptions and opt-outs.</p>
     <h3>Local storage</h3>
     <p>Stars follow a conference across editions. In Starred, make separate lists or edit your current list. Calendar can show just the active list. Your lists and display preferences stay in this browser.</p>
+    <h3>Visitor statistics</h3>
+    <p>On the live site, your browser sends its time zone and a new-visit flag to Google Apps Script. A private Google Sheet records the local date and time zone of each page view and the exact start time of each visit. The log contains no names or IP addresses. Public statistics show country totals, local dates and daily counts. Offline copies skip counting.</p>
     <h3>Contributions</h3>
     <p>Suggest a new event, verify proceedings or report an error. Include a link to the supporting evidence. On the website, use Review on GitHub to prepare a public issue. You decide when to post it. When working offline, export your suggestion from My submissions to share it.</p>
   </dialog>

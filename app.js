@@ -681,7 +681,7 @@ function tick() {
 buildSubjects();
 buildTierGuide();
 Object.keys(menus).forEach(buildMenu);
-$('#coverage').textContent = `${events.length} event editions · Last checked ${fmt(events.map(e=>e.checked).sort().at(-1))}`;
+$('#coverage').textContent = `${events.length} event editions · Last checked ${fmt(events.map(e=>e.checked).sort().at(-1))}.`;
 render();
 setInterval(tick,1000);
 document.addEventListener('visibilitychange',()=>{ if (!document.hidden) tick(); });
