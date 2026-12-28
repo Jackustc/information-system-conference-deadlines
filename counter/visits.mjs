@@ -39,7 +39,7 @@ export function createCounter(zones, recordVisit = () => {}, prior = {rows:[], d
     const visit = newVisit || !countries.has(known(zone) ? zones[zone] : null);
     if (visit) recordVisit({zone, local, utc:instant.toISOString()});
     add(date, zone, visit);
-    return {date, zone, visit};
+    return {date, zone, visit, local};
   }
   function report() {
     return {rows:[...countries.values()], daily:[...days.values()]};
