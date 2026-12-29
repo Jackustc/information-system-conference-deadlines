@@ -1,4 +1,4 @@
-# Information System Conference Deadlines
+# Information Systems Conference Deadlines
 
 **[Browse live deadlines](https://jackustc.github.io/information-system-conference-deadlines/)** · [Download the offline app](https://github.com/Jackustc/information-system-conference-deadlines/releases/latest/download/IS-Deadlines.zip) · [Suggest an update](https://github.com/Jackustc/information-system-conference-deadlines/issues/new)
 
