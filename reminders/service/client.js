@@ -194,23 +194,26 @@
           ${btn('add',icon('plus')+'Add custom time')}
           <small>Choose up to 10 intervals, from 1 hour to 365 days. Matching intervals count once.</small>
           <p id="service-summary" aria-live="polite"></p>
-          <small>Only confirmed deadlines with an exact time qualify. Tracks with the same cutoff share one email.</small>
+          <small>Official times take priority. For eligible date-only deadlines, we estimate 23:59 in the venue’s time zone. If we can’t verify that zone, we don’t schedule a reminder.</small>
+          <small>The estimated time is unconfirmed. Check the official call because the actual deadline may be earlier.</small>
+          <small>Tracks with the same cutoff share one email.</small>
           <small>If a reminder time has passed but submissions are still open, we’ll try to send one reminder immediately after confirmation or a new selection. Later reminders keep their scheduled times.</small>
         </section>
       </div>
       ${!account ? `<div class="svc-privacy">
-        <label class="svc-check"><input type="checkbox" id="service-consent" required>
-          <span>I want email reminders for these conferences. I can unsubscribe at any time.</span></label>
+        <label class="svc-check"><input type="checkbox" id="service-consent" required aria-describedby="service-confirm-info">
+          <span>I want email reminders for these conferences.</span></label>
+        <small id="service-confirm-info">New subscriptions require confirmation via an email link so others can’t sign you up without your consent.<br>
+          Unsubscribe anytime${google ? ' in Settings or from any of our emails, even when sending is paused' : ''}.</small>
         ${google ? `<small>${mock ? 'This preview simulates a private Google Sheet and personal Gmail account.' :
           'The site owner stores your email, selected conference IDs, reminder times and time zone in a private Google Sheet and sends through personal Gmail.'}
-          List names stay in this browser. Confirm by email to start.</small>
-          <small>Daily limits may delay or skip emails. Unsubscribe in Settings or through an email link, even when sending is paused.</small>` :
+          List names stay in this browser. Daily limits may delay or skip emails.</small>` :
           `<small>The service stores your email, selected conference IDs, times and time zone. List names stay in this browser.
-          ${mock?'The clock and inbox are simulated.':'Resend processes the address and message for delivery, with 30-day email data retention.'} Confirm by email to start.</small>`}
+          ${mock?'The clock and inbox are simulated.':'Resend processes the address and message for delivery, with 30-day email data retention.'}</small>`}
       </div>`:''}
       <div class="svc-actions">
         ${account ? btn('unsubscribe','Unsubscribe','danger') : btn('recover','Already subscribed?')}
-        ${submit(account?'Save changes':'Send confirmation')}
+        ${submit(account?'Save changes':'Subscribe')}
       </div>
     </form>`, message);
     summarize();
@@ -240,7 +243,7 @@
       hours.length>10 ? 'Remove an interval to keep 10 or fewer.' :
       invalid ? 'Use whole hours or days within the allowed range.' : hours.map(lead).join(' · ');
     $('#service-submit').disabled = invalid || (!account && (!stars.length || !$('#service-consent').checked));
-    $('#service-submit').firstChild.textContent = account ? (sync ? 'Save and sync' : 'Save changes') : 'Send confirmation';
+    if (account) $('#service-submit').firstChild.textContent = sync ? 'Save and sync' : 'Save changes';
     $('#service-add').disabled = $$('.svc-extra').length >= 10;
   }
   function edit(sample) {
@@ -276,7 +279,7 @@
         <div><b>${esc(job.label)}</b><p>${esc(job.tracks)}</p>
           <small>Deadline · ${stamp(job.deadline,zone)}</small></div>
       </article>`).join('') :
-        google && account.deliveryPaused ? '' : '<p>No upcoming emails. Only future reminder times for confirmed cutoffs appear here.</p>'}
+        google && account.deliveryPaused ? '' : '<p>No upcoming emails.</p>'}
       <div class="svc-actions">${btn('unsubscribe','Unsubscribe','danger')}${btn('refresh','Refresh schedule','secondary')}</div>`,note);
     if (mock) {
       const clock = $('#service-clock');
