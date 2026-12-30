@@ -60,6 +60,12 @@ const state = {
   query: '', subjects: new Set(), topTier:false, location: '', kind: '', proceedings: '', showPast: false,
   sort: 'deadline', month: '', day: ''
 };
+// Consume the brand link once so later reloads can still restore Starred.
+if (location.search === '?view=deadlines') {
+  state.nav = 'deadlines';
+  persist('focus',false);
+  history.replaceState(history.state, '', location.pathname + location.hash);
+}
 const topicColors = {
   'General IS':'blue', 'Technology & society':'rose', 'Platforms':'green', 'Digital economics':'teal',
   'HCI':'pink', 'AI & analytics':'purple', 'Business school AI':'purple', 'Operations':'orange', 'Health IS':'green',
