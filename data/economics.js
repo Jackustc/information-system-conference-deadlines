@@ -14,7 +14,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-01-07",
     "site": "https://www.isb.edu/events/code-2027",
     "call": "https://connect.informs.org/viewdocument/due-date-for-submission-extended-for-code-at-isb-1",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended and short abstracts",
@@ -53,7 +53,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-29",
     "site": "https://www.ifo.de/en/cesifo/event/2027-06-28/venice-summer-institute-2027-4th-workshop-digital-platforms-methods-policy-and",
     "call": "https://www.ifo.de/en/cesifo/event/2027-06-28/venice-summer-institute-2027-4th-workshop-digital-platforms-methods-policy-and",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers",
@@ -89,7 +89,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-29",
     "site": "https://www.ifo.de/en/cesifo/event/2027-06-28/venice-summer-institute-2027-early-career-workshop-economics-digitization",
     "call": "https://www.ifo.de/en/cesifo/event/2027-06-28/venice-summer-institute-2027-early-career-workshop-economics-digitization",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Early-career papers",
@@ -122,7 +122,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-30",
     "site": "https://whiceb.cug.edu.cn/en/",
     "call": "https://whiceb.cug.edu.cn/en/submissions",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Track proposals",
@@ -164,7 +164,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-01",
     "site": "https://tswim2027.mgt.ncu.edu.tw/",
     "call": "https://tswim2027.mgt.ncu.edu.tw/#information-cfp",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -217,7 +217,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-19",
     "site": "https://miw2027.com/",
     "call": "https://miw2027.com/#call",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",
@@ -250,7 +250,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-19",
     "site": "https://www.teis-workshop.org/",
     "call": "https://www.teis-workshop.org/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",
@@ -276,7 +276,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-03",
     "site": "https://platformanalytics.org/",
     "call": "https://platformanalytics.org/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Working papers",
@@ -309,14 +309,14 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-20",
     "site": "https://scecr.com/",
     "call": "https://scecr.com/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",
       "source": "https://scecr.com/call-for-papers/",
       "note": "The organizers have yet to post the 2027 publication terms."
     },
-    "note": "The symposium website lists the submission deadline as TBD.",
+    "note": "The organizers say the call is forthcoming. Submission dates are still pending.",
     "status": "Unannounced"
   },
   {
@@ -341,7 +341,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-20",
     "site": "https://www.bu.edu/dbi/events/",
     "call": "https://www.bu.edu/dbi/events/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",
@@ -370,7 +370,7 @@ globalThis.IS_EVENTS.push(...[
     "end": null,
     "site": "https://wiseconf2026.github.io/",
     "call": "https://wiseconf2026.github.io/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",
@@ -520,7 +520,7 @@ globalThis.IS_EVENTS.push(...[
       "source": "https://som.zufe.edu.cn/info/1019/18274.htm"
     },
     "call": "https://www.paperfox.ai/conference/cswim2026/call-for-papers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research papers",
@@ -537,7 +537,7 @@ globalThis.IS_EVENTS.push(...[
       "source": "https://www.paperfox.ai/conference/cswim2026/new-page-10",
       "note": "The organizers link to the CSWIM 2026 proceedings from the workshop site."
     },
-    "note": "CSWIM covers information systems research across subjects. The series site lists 2026 as the latest edition as of December 28, 2026. Taiwan’s TSWIM is a separate workshop."
+    "note": "CSWIM covers information systems research across subjects. The series site still lists 2026 as the latest edition. Taiwan’s TSWIM is a separate workshop."
   },
   {
     "id": "cweist-2026",

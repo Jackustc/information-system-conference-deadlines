@@ -14,7 +14,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-02",
     "site": "https://2027.africhi.africa/",
     "call": "https://2027.africhi.africa/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -83,12 +83,13 @@ globalThis.IS_EVENTS.push(...[
         "source": "https://2027.africhi.africa/"
       }
     ],
-    "note": "Hosted by the University of Lagos. Check the design competition page separately. Its provisional schedule differs from the conference overview.",
+    "note": "The University of Lagos hosts AfriCHI. The provisional design competition schedule lists March 1 for team applications, while the overview lists March 26. Check the competition page before applying.",
     "proceedings": {
       "status": "Yes",
       "source": "https://2027.africhi.africa/tracks/courses-tutorials",
       "note": "AfriCHI confirms ACM International Conference Proceedings Series approval and publication of accepted tutorial and course abstracts."
-    }
+    },
+    "tracks": "https://2027.africhi.africa/tracks/design-competition"
   },
   {
     "id": "conf-irm-2027",
@@ -105,7 +106,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-02",
     "site": "https://www.conf-irm.org/conference/?page_id=497",
     "call": "https://ingenieria.javeriana.edu.co/conf-irm2027",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and in-progress papers",
@@ -154,7 +155,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-20",
     "site": "https://communities.aisnet.org/southernusa/annual-conference",
     "call": "https://higherlogicdownload.s3.amazonaws.com/AISNET/4c141bbb-706a-41f5-909f-1f08d2e78552/UploadedImages/SAIS_2027_Call_for_Papers_v3.pdf",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and in-progress papers",
@@ -197,7 +198,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-21",
     "site": "https://sigmis.org/cpr/",
     "call": "https://sigmis.org/cpr/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and in-progress papers",
@@ -247,9 +248,9 @@ globalThis.IS_EVENTS.push(...[
     "country": "USA",
     "start": "2027-05-20",
     "end": "2027-05-21",
-    "site": "https://uis.edu/mwais",
-    "call": "https://uis.edu/mwais/call-papers",
-    "checked": "2026-12-28",
+    "site": "https://www.uis.edu/mwais",
+    "call": "https://www.uis.edu/mwais/call-papers",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and in-progress papers",
@@ -263,8 +264,12 @@ globalThis.IS_EVENTS.push(...[
     "note": "Submissions open January 19. The call also welcomes panel and workshop proposals and doctoral consortium papers.",
     "proceedings": {
       "status": "Yes",
-      "source": "https://uis.edu/mwais/call-papers",
+      "source": "https://www.uis.edu/mwais/call-papers",
       "note": "Proceedings include presented full and research-in-progress papers and approved panel and workshop proposals."
+    },
+    "organizer": {
+      "name": "Department of Management Information Systems, University of Illinois Springfield",
+      "source": "https://www.uis.edu/mwais"
     }
   },
   {
@@ -283,7 +288,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-25",
     "site": "https://worldcist.org/",
     "call": "https://www.worldcist.org/index.php/call-for-papers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and short papers",
@@ -321,23 +326,71 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-14",
     "site": "https://doms.iitm.ac.in/incis2027/",
     "call": "https://doms.iitm.ac.in/incis2027/cfs/overview",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and short papers",
         "date": "2026-09-30",
         "source": "https://doms.iitm.ac.in/incis2027/cfs/overview"
+      },
+      {
+        "type": "Doctoral consortium applications",
+        "date": "2026-09-25",
+        "source": "https://www.iimb.ac.in/index.php/node/757",
+        "note": "IIM Bangalore hosts the consortium separately from the main meeting."
       }
     ],
     "aliases": [
       "INAIS",
       "IIT Madras"
     ],
-    "note": "IIT Madras hosts the main conference with the AIS India Chapter.",
+    "note": "The main conference takes place in Chennai. The pre-conference doctoral consortium meets at IIM Bangalore on March 11.",
     "proceedings": {
       "status": "Unknown",
       "source": "https://doms.iitm.ac.in/incis2027/cfs/overview",
       "note": "The call describes paper formats and peer review without confirming a proceedings policy."
+    },
+    "organizer": {
+      "name": "Department of Management Studies, IIT Madras and the AIS India Chapter",
+      "source": "https://doms.iitm.ac.in/incis2027/"
+    }
+  },
+  {
+    "id": "isj-pdw-incis-2027",
+    "short": "ISJ PDW",
+    "year": 2027,
+    "name": "Information Systems Journal Paper Development Workshop at InCIS",
+    "aliases": [
+      "India Conference on Information Systems"
+    ],
+    "kind": "Workshop",
+    "topics": [
+      "General IS"
+    ],
+    "organizer": {
+      "name": "Information Systems Journal",
+      "source": "https://doms.iitm.ac.in/incis2027/paper-development-workshop"
+    },
+    "location": "Chennai, India",
+    "country": "India",
+    "start": null,
+    "end": null,
+    "site": "https://doms.iitm.ac.in/incis2027/",
+    "call": "https://doms.iitm.ac.in/incis2027/paper-development-workshop",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Extended abstracts",
+        "date": "2026-11-15",
+        "source": "https://doms.iitm.ac.in/incis2027/paper-development-workshop",
+        "note": "Up to 3,000 words excluding references. The submission window opened October 15."
+      }
+    ],
+    "note": "The workshop takes place during InCIS at IIT Madras, March 12–14. The call does not specify the workshop day.",
+    "proceedings": {
+      "status": "No",
+      "source": "https://doms.iitm.ac.in/incis2027/paper-development-workshop",
+      "note": "The journal explicitly excludes publication. Authors receive feedback without any obligation to submit to the journal."
     }
   },
   {
@@ -355,7 +408,7 @@ globalThis.IS_EVENTS.push(...[
     "end": null,
     "site": "https://aisel.aisnet.org/mcis/",
     "call": "https://pt.linkedin.com/company/mcis-conference",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "status": "Unannounced",
     "note": "After skipping 2026, the organizers announced plans to resume in 2027. Dates and venue are pending.",
@@ -380,7 +433,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-18",
     "site": "https://communities.aisnet.org/scandinavia/events/recentcommunityeventsdashboard",
     "call": "https://communities.aisnet.org/scandinavia/events/recentcommunityeventsdashboard",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "status": "Unannounced",
     "note": "The Scandinavian AIS chapter confirms joint dates with IRIS. The SCIS call is pending.",
@@ -405,7 +458,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-18",
     "site": "https://communities.aisnet.org/scandinavia/events/recentcommunityeventsdashboard",
     "call": "https://communities.aisnet.org/scandinavia/events/recentcommunityeventsdashboard",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "status": "Unannounced",
     "note": "The Scandinavian AIS chapter confirms joint dates with SCIS. The IRIS call is pending.",
@@ -413,6 +466,63 @@ globalThis.IS_EVENTS.push(...[
       "status": "Unknown",
       "source": "https://communities.aisnet.org/scandinavia/events/proceedings",
       "note": "IRIS has published selected seminar papers in earlier years. The 2027 terms are unconfirmed."
+    }
+  },
+  {
+    "id": "asac-2027",
+    "short": "ASAC",
+    "year": 2027,
+    "name": "Administrative Sciences Association of Canada Annual Conference",
+    "aliases": [
+      "Information Systems Division"
+    ],
+    "kind": "Conference",
+    "topics": [
+      "Management"
+    ],
+    "organizer": {
+      "name": "McDougall Faculty of Business, University of Prince Edward Island",
+      "source": "https://asac.ca/conference/2027-conference/"
+    },
+    "location": "Charlottetown, Canada",
+    "country": "Canada",
+    "start": "2027-06-25",
+    "end": "2027-06-28",
+    "site": "https://asac.ca/conference/2027-conference/",
+    "call": "https://asac.ca/callforpapers2027/",
+    "tracks": "https://asac.ca/divisions-2/",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Papers",
+        "date": "2027-01-24",
+        "zone": "ET",
+        "source": "https://asac.ca/callforpapers2027/"
+      },
+      {
+        "type": "Works in progress, including posters",
+        "date": "2027-01-24",
+        "zone": "ET",
+        "source": "https://asac.ca/callforpapers2027/"
+      },
+      {
+        "type": "Cases",
+        "date": "2027-01-24",
+        "zone": "ET",
+        "source": "https://asac.ca/callforpapers2027/"
+      },
+      {
+        "type": "Workshop proposals",
+        "date": "2027-01-24",
+        "zone": "ET",
+        "source": "https://asac.ca/callforpapers2027/"
+      }
+    ],
+    "note": "ASAC includes an Information Systems division. The call says midnight Eastern without specifying which end of January 24. Submit early. The Indigenous Colloquium precedes the conference on June 24.",
+    "proceedings": {
+      "status": "Yes",
+      "source": "https://asac.ca/conferences/submission-policies-and-guidelines/",
+      "note": "Members-only proceedings include titles and abstracts of accepted papers. Award winners can opt out of full-text inclusion. At least one author must register by March 25."
     }
   },
   {

@@ -27,7 +27,7 @@ globalThis.IS_EVENTS.push(...[
       "name": "Nottingham University Business School China and ICEC, with former AIS president Patrick Chau as co-chair",
       "source": "https://icec.net/wp-content/uploads/2026/12/icec2027_updated_1221.html#committee"
     },
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers, short papers and student research",
@@ -70,7 +70,7 @@ globalThis.IS_EVENTS.push(...[
       "name": "International Consortium for Electronic Business and Hohai University Business School (AIS-affiliated conference)",
       "source": "https://iceb2027.johogo.com/"
     },
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers and abstracts",
@@ -119,7 +119,7 @@ globalThis.IS_EVENTS.push(...[
       "name": "Aalto University’s Department of Information and Service Management and Department of Industrial Engineering",
       "source": "https://www.aalto.fi/en/department-of-information-and-service-management/dbosi-2027"
     },
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",
@@ -241,5 +241,89 @@ globalThis.IS_EVENTS.push(...[
       "note": "The organizers explicitly state that the mentoring workshop has no associated publication."
     },
     "note": "ISR editorial board members provide feedback on manuscripts before CIST. The workshop welcomes all IS topics and methods."
+  },
+  {
+    "id": "weis-2027",
+    "short": "WEIS",
+    "year": 2027,
+    "name": "Workshop on the Economics of Information Security",
+    "aliases": [
+      "Economics of privacy",
+      "Cybersecurity"
+    ],
+    "kind": "Workshop",
+    "topics": [
+      "Security",
+      "Digital economics"
+    ],
+    "location": "Munich, Germany",
+    "country": "Germany",
+    "start": "2027-06-16",
+    "end": "2027-06-17",
+    "site": "https://weis2027.econinfosec.org/",
+    "seriesSite": "https://papers.econinfosec.org/",
+    "call": "https://easychair.org/cfp/weis2027",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Research papers",
+        "date": "2027-01-21",
+        "source": "https://easychair.org/cfp/weis2027",
+        "note": "Submit an anonymized PDF. The call restricts concurrent review."
+      },
+      {
+        "type": "Practitioner talk proposals",
+        "date": "2027-01-21",
+        "source": "https://easychair.org/cfp/weis2027",
+        "note": "Include an abstract, a short outline and the speaker’s biography and affiliation."
+      }
+    ],
+    "proceedings": {
+      "status": "No",
+      "source": "https://easychair.org/cfp/weis2027",
+      "note": "The call rules out refereed proceedings. Authors may submit revised papers to a journal special issue."
+    },
+    "note": "The EasyChair call lists a single submission date and June 16–17 for the workshop, with a reception on June 15. The earlier workshop homepage still labels its dates tentative."
+  },
+  {
+    "id": "fida-2027",
+    "short": "FiDA",
+    "year": 2027,
+    "name": "Finance in the Digital Age Workshop",
+    "aliases": [
+      "FinTech",
+      "Financial technology",
+      "Haskayne School of Business",
+      "business school"
+    ],
+    "kind": "Workshop",
+    "topics": [
+      "Digital economics"
+    ],
+    "location": "Calgary, AB, Canada",
+    "country": "Canada",
+    "start": "2027-05-20",
+    "end": "2027-05-21",
+    "site": "https://haskayne.ucalgary.ca/fida-workshop2027",
+    "call": "https://haskayne.ucalgary.ca/fida-workshop2027_papers",
+    "organizer": {
+      "name": "Haskayne School of Business, University of Calgary",
+      "source": "https://haskayne.ucalgary.ca/fida-workshop2027"
+    },
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Completed papers",
+        "date": "2027-01-15",
+        "source": "https://haskayne.ucalgary.ca/fida-workshop2027_papers",
+        "note": "Submit a completed paper in PDF and proof of payment of the CAD 75 submission fee."
+      }
+    ],
+    "proceedings": {
+      "status": "Unknown",
+      "source": "https://haskayne.ucalgary.ca/fida-workshop2027",
+      "note": "The workshop call does not specify a proceedings policy."
+    },
+    "note": "The workshop welcomes theoretical, experimental and empirical research on financial technology, including decentralized finance and digital markets."
   }
 ]);

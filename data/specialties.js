@@ -15,15 +15,15 @@ globalThis.IS_EVENTS.push(...[
     ],
     "organizer": {
       "name": "EURO Working Group on Decision Support Systems and Technical University of Crete",
-      "source": "https://www.euro-online.org/websites/dss/event/icdsst-2027-chania-greece/"
+      "source": "https://icdsst2027.ewg-dss.com/authors-guide/"
     },
     "location": "Chania, Greece",
     "country": "Greece",
     "start": "2027-05-26",
     "end": "2027-05-28",
-    "site": "https://www.euro-online.org/websites/dss/event/icdsst-2027-chania-greece/",
-    "call": "https://www.linkedin.com/posts/euro---the-european-association-of-operational-research-societies_httpslnkdineartqddh-icdsst-2027-13th-activity-7511019464423784448-tQCf",
-    "checked": "2026-12-28",
+    "site": "https://icdsst2027.ewg-dss.com/",
+    "call": "https://icdsst2027.ewg-dss.com/authors-guide/",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -44,9 +44,9 @@ globalThis.IS_EVENTS.push(...[
       }
     ],
     "proceedings": {
-      "status": "Unknown",
-      "source": "https://www.linkedin.com/posts/euro---the-european-association-of-operational-research-societies_httpslnkdineartqddh-icdsst-2027-13th-activity-7511019464423784448-tQCf",
-      "note": "EURO’s call lists three submission types without specifying a publication policy."
+      "status": "Yes",
+      "source": "https://icdsst2027.ewg-dss.com/authors-guide/",
+      "note": "Springer publishes accepted full papers in Lecture Notes in Business Information Processing. Accepted short papers appear in the conference proceedings. The call does not confirm publication for posters."
     }
   },
   {

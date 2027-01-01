@@ -22,6 +22,7 @@ const dataFiles = readdirSync(join(root, 'data'), {withFileTypes: true})
 const assets = new Set([
   'index.html', 'style.css', 'mark.svg', 'campus.svg', 'core.js', 'app.js',
   'community.css', 'community.js', 'contributions.js', 'stars.js', 'placement.js',
+  'reminders/service/client.css', 'reminders/service/client.js',
   'visitors.js', 'visitor-map.svg', 'visitor-countries.json', ...dataFiles
 ]);
 

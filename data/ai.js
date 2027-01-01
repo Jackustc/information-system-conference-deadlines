@@ -21,7 +21,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-22",
     "site": "https://2027.aclweb.org/",
     "call": "https://2027.aclweb.org/calls/main/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "ARR long and short papers",
@@ -79,7 +79,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-13",
     "site": "https://2027.ijcai.org/",
     "call": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Main and special track abstracts",
@@ -97,6 +97,12 @@ globalThis.IS_EVENTS.push(...[
         "offset": "-12:00",
         "source": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
         "note": "Author information and any appendix are due with the paper."
+      },
+      {
+        "type": "Workshop proposals",
+        "date": "2027-02-05",
+        "source": "https://2027.ijcai.org/ijcai-2027-call-for-workshops/",
+        "note": "For workshop organizers. The workshop call gives no cutoff time or time zone."
       }
     ],
     "proceedings": {
@@ -128,7 +134,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-02-19",
     "site": "https://www.wsdm-conference.org/2027/",
     "call": "https://wsdm-conference.org/2027/cffp.html",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full paper abstracts",
@@ -192,7 +198,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-06",
     "site": "https://icml.cc/Conferences/2027",
     "call": "https://icml.cc/Conferences/2027/CallForPapers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Main conference abstracts",
@@ -214,10 +220,11 @@ globalThis.IS_EVENTS.push(...[
       {
         "type": "Workshop proposals",
         "date": "2027-01-29",
+        "time": "23:59",
         "zone": "AoE",
         "offset": "-12:00",
         "source": "https://icml.cc/Conferences/2027/CallForWorkshops",
-        "note": "For workshop organizers. The call specifies AoE without a clock time."
+        "note": "For workshop organizers. Applications open January 4."
       }
     ],
     "proceedings": {
@@ -247,7 +254,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-05",
     "site": "https://kdd2027.kdd.org/",
     "call": "https://kdd2027.kdd.org/research-track-call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research abstracts · cycle 1",
@@ -282,6 +289,72 @@ globalThis.IS_EVENTS.push(...[
         "offset": "-12:00",
         "source": "https://kdd2027.kdd.org/research-track-call-for-papers/",
         "note": "Only cycle 1 papers with a resubmit decision may return as revisions."
+      },
+      {
+        "type": "Applied Data Science abstracts · cycle 2",
+        "date": "2027-01-18",
+        "time": "24:00",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/applied-data-science-ads-track-call-for-papers/"
+      },
+      {
+        "type": "Datasets and Benchmarks abstracts · cycle 2",
+        "date": "2027-01-18",
+        "time": "24:00",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/datasets-and-benchmarks-track-call-for-papers/"
+      },
+      {
+        "type": "AI for Sciences abstracts · cycle 2",
+        "date": "2027-01-18",
+        "time": "24:00",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/ai4sciences-track-call-for-papers/"
+      },
+      {
+        "type": "Applied Data Science papers · cycle 2",
+        "date": "2027-01-25",
+        "time": "24:00",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/applied-data-science-ads-track-call-for-papers/"
+      },
+      {
+        "type": "Datasets and Benchmarks papers · cycle 2",
+        "date": "2027-01-25",
+        "time": "24:00",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/datasets-and-benchmarks-track-call-for-papers/"
+      },
+      {
+        "type": "AI for Sciences papers · cycle 2",
+        "date": "2027-01-25",
+        "time": "24:00",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/ai4sciences-track-call-for-papers/"
+      },
+      {
+        "type": "Workshop proposals",
+        "date": "2027-02-01",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/call-for-workshop-proposals/",
+        "note": "For workshop organizers. Individual workshops set their own paper deadlines."
+      },
+      {
+        "type": "Undergraduate Consortium papers",
+        "date": "2027-04-25",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://kdd2027.kdd.org/call-for-undergraduate-consortium/",
+        "note": "An undergraduate primary author must submit a personal statement with the paper. The exact cutoff is 23:59:59 AoE."
       }
     ],
     "proceedings": {
@@ -310,7 +383,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-02-23",
     "site": "https://aaai.org/conference/aaai/aaai-27/",
     "call": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Main technical track abstracts",
@@ -364,7 +437,7 @@ globalThis.IS_EVENTS.push(...[
     "end": null,
     "site": "https://neurips.cc/Conferences/FutureMeetings",
     "call": "https://neurips.cc/Conferences/FutureMeetings",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Yes",
@@ -394,7 +467,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-30",
     "site": "https://iclr.cc/Conferences/2027",
     "call": "https://iclr.cc/Conferences/2027/CallForPapers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Abstracts",
@@ -449,7 +522,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-24",
     "site": "https://cvpr.thecvf.com/Conferences/2027",
     "call": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Workshop proposals",

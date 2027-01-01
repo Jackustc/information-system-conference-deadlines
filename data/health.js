@@ -16,7 +16,7 @@ globalThis.IS_EVENTS.push(...[
       "Health IT"
     ],
     "country": "USA",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "location": "Ann Arbor, MI, USA",
     "start": null,
     "end": null,
@@ -107,7 +107,7 @@ globalThis.IS_EVENTS.push(...[
       "name": "PODS4H organizing committee, including Niels Martin (Hasselt University)",
       "source": "https://www.pods4h.com/pods4h-workshop/2027"
     },
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full-paper abstracts",
@@ -165,7 +165,7 @@ globalThis.IS_EVENTS.push(...[
       "name": "Scale-IT-up co-chairs, including Tobias Kowatsch and Hannes Schlieter",
       "source": "https://biostec.scitevents.org/Scale-IT-up.aspx"
     },
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research and position papers",

@@ -103,7 +103,7 @@ globalThis.ISPlacement = (() => {
   // organizing school can change between years. See each edition's organizer.
   const utd = {
     period: '2021–2025',
-    checked: '2026-12-28',
+    checked: '2027-01-01',
     source: 'https://jsom.utdallas.edu/the-utd-top-100-business-school-research-rankings/views/worldRankings/20212025.php',
     schools: [
       { name: 'Wharton', rank: 1, editions: [
@@ -117,6 +117,7 @@ globalThis.ISPlacement = (() => {
       { name: 'Ohio State Fisher', rank: 24, editions: ['fisher-ai-2026'] },
       { name: 'Boston University Questrom', rank: 39, editions: ['bu-platforms-2026', 'bu-platforms-2027'] },
       { name: 'Wisconsin School of Business', rank: 50, editions: ['wisconsin-ai-2027'] },
+      { name: 'Georgia Tech Scheller', rank: 56, editions: ['accounting-horizons-ai-2027'] },
       { name: 'Nanyang Business School', rank: 76, editions: ['hcais-winter-2027'] },
       { name: 'Indian School of Business', rank: 96, editions: ['code-isb-2027'] }
     ]

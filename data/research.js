@@ -14,7 +14,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-02",
     "site": "https://www.ukais.org/ukais-2027/",
     "call": "https://www.ukais.org/ukais-2027/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and developmental papers",
@@ -49,7 +49,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-03",
     "site": "https://www.aom.org/events/annual-meeting/",
     "call": "https://www.aom.org/events/annual-meeting/submitting/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers and posters",
@@ -94,7 +94,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-14",
     "site": "https://chi2027.acm.org/",
     "call": "https://chi2027.acm.org/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers",
@@ -167,7 +167,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-17",
     "site": "https://desrist2027.com/",
     "call": "https://desrist2027.com/submissions/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers and research in progress",
@@ -217,7 +217,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-16",
     "site": "https://ec27.sigecom.org/",
     "call": "https://ec27.sigecom.org/call-for-contributions-acm/papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Paper and two-page summary",
@@ -249,7 +249,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-11",
     "site": "https://caise2027seville.org/",
     "call": "https://caise2027seville.org/calls/papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Mandatory research abstracts",
@@ -329,7 +329,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-09-16",
     "site": "https://wi2027.wirtschaftsinformatik.de/en/",
     "call": "https://wi2027.wirtschaftsinformatik.de/en/submission/submission-guidelines/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and short papers",
@@ -381,7 +381,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-08-25",
     "site": "https://isd2027.kau.se/",
     "call": "https://isd2027.kau.se/?page_id=1662",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research papers",
@@ -420,7 +420,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-08",
     "site": "https://www.emmsad.org/",
     "call": "https://www.emmsad.org/submission/instructions",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Abstracts (recommended)",
@@ -456,7 +456,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-08",
     "site": "https://sites.google.com/view/bpmds/bpmds2027",
     "call": "https://sites.google.com/view/bpmds/bpmds2027",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Abstracts",
@@ -497,7 +497,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-16",
     "site": "https://ifipsec.org/",
     "call": "https://ifipsec.org/cfp.html",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers",
@@ -560,7 +560,7 @@ globalThis.IS_EVENTS.push(...[
     "end": null,
     "site": "https://connect.informs.org/discussion/iss-newsletter-december-2026-1?hlmlt=VT",
     "call": "https://connect.informs.org/discussion/iss-newsletter-december-2026-1?hlmlt=VT",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",
@@ -626,7 +626,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-12",
     "site": "https://business.wisc.edu/event/symposium-on-artificial-intelligence-in-marketing-2027/",
     "call": "https://business.wisc.edu/event/symposium-on-artificial-intelligence-in-marketing-2027/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -672,7 +672,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-01",
     "site": "https://communities.aisnet.org/sigdspe-thrive/dspe-conferences-and-workshops/dspeworkshop",
     "call": "https://communities.aisnet.org/sigdspe-thrive/dspe-conferences-and-workshops/dspeworkshop",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",
@@ -707,7 +707,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-27",
     "site": "https://ai.wharton.upenn.edu/ai-and-the-future-of-work-conference-2027/",
     "call": "https://ai.wharton.upenn.edu/ai-and-the-future-of-work-conference-2027/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",

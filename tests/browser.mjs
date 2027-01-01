@@ -275,7 +275,10 @@ async function exercisePage() {
   click('[data-reset=location]');
   click('[aria-label="Next month"]');
   click('[data-day="2027-01-15"]');
-  check(get('#bizai-2027') && !get('#amcis-2027'),'calendar selection');
+  check(get('#fida-2027') && !get('#bizai-2027') && !get('#amcis-2027'),'date-only cutoff stays on January 15');
+  click('[data-day="2027-01-16"]');
+  check(get('#bizai-2027') && get('#bigai-mit-2027') && !get('#fida-2027') && !get('#amcis-2027'),
+    'January 15 at 23:59 AoE falls on January 16 in the UTC calendar');
   click('[data-nav=deadlines]');
   click('#theme');
   check(document.documentElement.dataset.theme==='dark','dark theme');

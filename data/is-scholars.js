@@ -22,7 +22,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-03",
     "site": "https://www.neurois.org/neurois-retreat-2027/",
     "call": "https://www.neurois.org/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research papers",
@@ -70,7 +70,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-09",
     "site": "https://bledconference.org/",
     "call": "https://bledconference.org/cfp/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research papers",
@@ -114,7 +114,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-20",
     "site": "https://iae.grenoble-inp.fr/fr/liae/conference-de-laim-2027",
     "call": "https://aim.asso.fr/fr/actualites/id-714-aim-2027-l-appel-a-communications-est-disponible-",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -133,6 +133,80 @@ globalThis.IS_EVENTS.push(...[
       "note": "The association’s 2027 call does not specify proceedings."
     },
     "note": "The French information systems association also welcomes workshop and session proposals."
+  },
+  {
+    "id": "enter-2027",
+    "short": "ENTER",
+    "year": 2027,
+    "name": "ENTER eTourism Conference",
+    "aliases": [
+      "IFITT",
+      "Travel technology"
+    ],
+    "kind": "Conference",
+    "topics": [
+      "Technology & society"
+    ],
+    "organizer": {
+      "name": "International Federation for IT and Travel & Tourism",
+      "source": "https://ifitt.net/enter-conference/enter27/"
+    },
+    "location": "Madrid, Spain",
+    "country": "Spain",
+    "start": "2027-01-12",
+    "end": "2027-01-16",
+    "site": "https://ifitt.net/enter-conference/enter27/",
+    "call": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/",
+    "tracks": "https://ifitt.net/enter27-doctoral-workshop-cfp/",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Full papers",
+        "date": "2026-09-27",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/"
+      },
+      {
+        "type": "Working papers",
+        "date": "2026-10-25",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/"
+      },
+      {
+        "type": "Conference presentations",
+        "date": "2026-11-11",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/"
+      },
+      {
+        "type": "Posters and demos",
+        "date": "2026-11-11",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/"
+      },
+      {
+        "type": "Research discussions",
+        "date": "2026-11-11",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/"
+      }
+    ],
+    "note": "Research on information and communication technologies in travel and tourism. The separate doctoral workshop page and general call give conflicting October dates, so no doctoral cutoff is listed.",
+    "proceedings": {
+      "status": "Yes",
+      "source": "https://ifitt.net/enter-conference/enter27/call-for-contributions-for-enter27/",
+      "note": "Springer publishes full papers. IFITT publishes working papers in the adjunct proceedings. Conference presentations, posters, demos and research discussions are excluded."
+    }
   },
   {
     "id": "itais-2026",

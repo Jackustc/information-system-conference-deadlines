@@ -14,7 +14,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-12-15",
     "site": "https://icis2027.aisconferences.org/",
     "call": "https://icis2027.aisconferences.org/submissions/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "note": "The conference dates are confirmed. The organizers have yet to post the 2027 call.",
     "status": "Unannounced",
@@ -43,7 +43,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-30",
     "site": "https://amcis2027.aisconferences.org/",
     "call": "https://amcis2027.aisconferences.org/submissions/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and ERF papers",
@@ -98,7 +98,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-26",
     "site": "https://ecis2027.uni.lu/",
     "call": "https://ecis2027.uni.lu/call-for-submissions/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and short papers",
@@ -192,7 +192,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-09",
     "site": "https://pacis2027.aisconferences.org/",
     "call": "https://pacis2027.aisconferences.org/submissions/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full and short papers",
@@ -236,7 +236,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-01-08",
     "site": "https://hicss.hawaii.edu/",
     "call": "https://hicss.hawaii.edu/authors/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Minitrack proposals",

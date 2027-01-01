@@ -15,7 +15,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-20",
     "site": "https://sites.google.com/view/aimanagement",
     "call": "https://cto.aom.org/discussion/7th-annual-aim-ai-in-management-conference-2027-call-for-papers?hlmlt=VT",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers",
@@ -60,12 +60,15 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-28",
     "site": "https://www.paperfox.ai/conference/bizai2027",
     "call": "https://connect.informs.org/discussion/bizai-2027-invitation-to-join-us-at-ut-dallas",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Papers",
         "date": "2027-01-15",
-        "source": "https://www.paperfox.ai/conference/bizai2027",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://www.paperfox.ai/conference/bizai2027/submit",
         "note": "The 2027 announcement welcomes exploratory research."
       }
     ],
@@ -211,7 +214,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-02-26",
     "site": "https://ai-analytics.wharton.upenn.edu/wharton-accountable-ai-lab/2027-accountable-ai-research-conference/",
     "call": "https://ai-analytics.wharton.upenn.edu/wharton-accountable-ai-lab/2027-accountable-ai-research-conference/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Paper submissions",
@@ -339,7 +342,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-01-05",
     "site": "https://www.hkubs.hku.hk/eventsite/idei-conference-jan-2027/",
     "call": "https://www.paperfox.ai/conference/aifb2027",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",
@@ -386,7 +389,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-24",
     "site": "https://haskayne.ucalgary.ca/aimor",
     "call": "https://haskayne.ucalgary.ca/aimor/abstract-submission",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research abstracts",
@@ -430,7 +433,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-22",
     "site": "https://haskayne.ucalgary.ca/msom",
     "call": "https://connect.informs.org/discussion/msom-conference-2027-banff-call-for-abstracts-and-papers-1",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "SIG Day full papers",
@@ -484,7 +487,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-11",
     "site": "https://event.ntu.edu.sg/3rd-Intl-Conf-IP-AI-2027-NBS",
     "call": "https://event.ntu.edu.sg/3rd-Intl-Conf-IP-AI-2027-NBS",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Abstracts",
@@ -534,7 +537,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-07",
     "site": "https://www.fredonia.edu/academics/colleges-schools/school-business/iba-conference",
     "call": "https://www.fredonia.edu/academics/colleges-schools/school-business/iba-conference/call-for-papers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research and practice abstracts",
@@ -578,7 +581,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-30",
     "site": "https://futures27.ucr.edu/",
     "call": "https://futures27.ucr.edu/proposals",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Paper proposals",
@@ -619,11 +622,11 @@ globalThis.IS_EVENTS.push(...[
     "location": "Belagavi, India / Online",
     "country": "India",
     "hybrid": true,
-    "start": "2027-03-09",
-    "end": "2027-03-10",
+    "start": "2027-03-19",
+    "end": "2027-03-20",
     "site": "https://www.klsimer.edu/International_Conference_AC_HAIC_2027.php",
     "call": "https://www.klsimer.edu/International_Conference_AC_HAIC_2027.php",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -636,7 +639,7 @@ globalThis.IS_EVENTS.push(...[
       "source": "https://www.klsimer.edu/International_Conference_AC_HAIC_2027.php",
       "note": "The organizers applied for EAI Conference Proceedings. Publisher approval is pending."
     },
-    "note": "KLS IMER hosts this hybrid conference on AI, workplace well-being and organizational change.",
+    "note": "KLS IMER lists March 19–20 in its conference details and important dates. The draft program still lists March 9–10. Confirm the dates before booking travel.",
     "aliases": [
       "KLS IMER",
       "Institute of Management Education and Research",
@@ -646,5 +649,91 @@ globalThis.IS_EVENTS.push(...[
       "name": "KLS Institute of Management Education and Research",
       "source": "https://www.klsimer.edu/International_Conference_AC_HAIC_2027.php"
     }
+  },
+  {
+    "id": "accounting-horizons-ai-2027",
+    "short": "Accounting Horizons AI",
+    "year": 2027,
+    "name": "Accounting Horizons AI Conference",
+    "kind": "Conference",
+    "topics": [
+      "AI & analytics"
+    ],
+    "location": "Atlanta, GA, USA",
+    "country": "USA",
+    "start": "2027-05-13",
+    "end": "2027-05-14",
+    "site": "https://www.scheller.gatech.edu/events/accounting-ai-conference/index.html",
+    "call": "https://aaahq.org/portals/0/documents/calls/2026/HORIZONS%20AI%20Conference%20CFP.pdf",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Full papers for conference and journal",
+        "date": "2026-12-15",
+        "source": "https://www.scheller.gatech.edu/events/accounting-ai-conference/index.html",
+        "note": "Type A submissions go through Accounting Horizons."
+      },
+      {
+        "type": "Conference-only full papers",
+        "date": "2027-01-15",
+        "source": "https://www.scheller.gatech.edu/events/accounting-ai-conference/index.html",
+        "note": "Type B submissions use a separate form. The submission fee is $75."
+      }
+    ],
+    "proceedings": {
+      "status": "Unknown",
+      "source": "https://aaahq.org/portals/0/documents/calls/2026/HORIZONS%20AI%20Conference%20CFP.pdf",
+      "note": "The call describes journal review and conference presentations without specifying proceedings."
+    },
+    "aliases": [
+      "Georgia Tech",
+      "Scheller",
+      "business school"
+    ],
+    "organizer": {
+      "name": "Accounting Horizons and Georgia Institute of Technology’s Scheller College of Business",
+      "source": "https://www.scheller.gatech.edu/events/accounting-ai-conference/index.html"
+    }
+  },
+  {
+    "id": "gsem-cphofdi-2027",
+    "short": "GSEM / CPHOFDI",
+    "year": 2027,
+    "name": "9th GSEM Conference & 10th CPHOFDI Conference: Artificial Intelligence and Emerging Markets",
+    "kind": "Conference",
+    "topics": [
+      "Strategy"
+    ],
+    "location": "Boston, MA, USA",
+    "country": "USA",
+    "start": "2027-05-10",
+    "end": "2027-05-11",
+    "site": "https://damore-mckim.northeastern.edu/cem/events/artificial-intelligence-and-emerging-markets-conference/",
+    "call": "https://damore-mckim.northeastern.edu/cem/events/artificial-intelligence-and-emerging-markets-conference/",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Papers",
+        "date": "2027-01-17",
+        "source": "https://damore-mckim.northeastern.edu/cem/events/artificial-intelligence-and-emerging-markets-conference/",
+        "note": "Submissions open January 1. Submit a single Word document following Academy of Management style."
+      }
+    ],
+    "proceedings": {
+      "status": "Unknown",
+      "source": "https://damore-mckim.northeastern.edu/cem/events/artificial-intelligence-and-emerging-markets-conference/",
+      "note": "The call requires author registration and presentation for program inclusion. It does not specify proceedings."
+    },
+    "aliases": [
+      "Global Strategy and Emerging Markets",
+      "Copenhagen Conference on Outward Investment from Emerging Economies",
+      "Northeastern University",
+      "business school"
+    ],
+    "organizer": {
+      "name": "GSEM Consortium and CPHOFDI",
+      "source": "https://damore-mckim.northeastern.edu/cem/events/artificial-intelligence-and-emerging-markets-conference/"
+    },
+    "note": "The joint meeting at Northeastern University’s D’Amore-McKim School of Business welcomes work on global strategy, including generative AI in emerging markets."
   }
 ]);

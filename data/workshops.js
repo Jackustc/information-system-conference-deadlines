@@ -14,7 +14,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-14",
     "site": "https://www2027.thewebconf.org/",
     "call": "https://www2027.thewebconf.org/important-dates/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Workshop proposals",
@@ -131,7 +131,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-11",
     "site": "https://earl-workshop.github.io/",
     "call": "https://earl-workshop.github.io/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Long papers",
@@ -171,20 +171,20 @@ globalThis.IS_EVENTS.push(...[
     ],
     "location": "Dublin, Ireland",
     "country": "Ireland",
-    "start": null,
-    "end": null,
+    "start": "2027-05-10",
+    "end": "2027-05-10",
     "site": "https://hcrs2027.github.io/",
     "call": "https://hcrs2027.github.io/cfp.html",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Workshop papers",
-        "date": "2027-01-04",
+        "date": "2027-01-11",
         "time": "23:59",
         "zone": "AoE",
         "offset": "-12:00",
-        "source": "https://www2027.thewebconf.org/important-dates/",
-        "note": "Four to eight pages plus references. The host conference supplies the exact time."
+        "source": "https://openreview.net/group?id=ACM.org/TheWebConf/2027/Workshop/HCRS",
+        "note": "The HCRS call extends the host conference’s January 4 deadline to January 11. OpenReview confirms the cutoff time."
       }
     ],
     "proceedings": {
@@ -192,7 +192,7 @@ globalThis.IS_EVENTS.push(...[
       "source": "https://hcrs2027.github.io/cfp.html",
       "note": "Eligible papers can appear in the ACM Web Conference companion proceedings. A non-archival presentation option is available."
     },
-    "note": "Half-day session on May 10 or 11, 2027. The exact day is pending."
+    "note": "In-person afternoon workshop in Dublin. Papers are four to eight pages plus references."
   },
   {
     "id": "w4a-2027",
@@ -210,7 +210,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-11",
     "site": "https://www.w4a.info/2027/",
     "call": "https://www.w4a.info/2027/submissions/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Technical and communication papers",
@@ -259,7 +259,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-25",
     "site": "https://bisconf.org/2027/",
     "call": "https://bisconf.org/2027/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Workshop and event proposals",
@@ -295,12 +295,15 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-02",
     "site": "https://ide.mit.edu/events/2027-bigaimit/",
     "call": "https://www.paperfox.ai/conference/bigai2027",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",
         "date": "2027-01-15",
-        "source": "https://ide.mit.edu/events/2027-bigaimit/",
+        "time": "23:59",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://www.paperfox.ai/conference/bigai2027/submit",
         "note": "Three pages. The March 1 deadline is for accepted authors only."
       }
     ],
@@ -338,7 +341,7 @@ globalThis.IS_EVENTS.push(...[
     "end": null,
     "site": "https://www.icwsm.org/2027/",
     "call": "https://www.icwsm.org/2027/submit/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers, round 1",
@@ -421,7 +424,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-14",
     "site": "https://emisa2027.swa.rwth-aachen.de/",
     "call": "https://emisa2027.swa.rwth-aachen.de/cfp.html",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Master’s thesis award",
@@ -468,7 +471,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-24",
     "site": "https://park.itc.u-tokyo.ac.jp/cas/aaai/sss27-will-ai-help-us-think-or-think-for-us/",
     "call": "https://aaai.org/conference/spring-symposia/aaai-2027-spring-symposium-series/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -491,6 +494,56 @@ globalThis.IS_EVENTS.push(...[
     "note": "Part of the AAAI Spring Symposium Series. At least one author must present in person."
   },
   {
+    "id": "aaai-make-2027",
+    "short": "AAAI Spring · MAKE",
+    "year": 2027,
+    "name": "Machine Learning and Knowledge Engineering for Accountable and Verifiable Systems",
+    "kind": "Symposium",
+    "topics": [
+      "AI & analytics",
+      "Machine learning"
+    ],
+    "location": "Santa Clara, CA, USA",
+    "country": "USA",
+    "start": "2027-03-22",
+    "end": "2027-03-24",
+    "site": "https://makesym.org/",
+    "call": "https://makesym.org/authors/",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Full papers",
+        "date": "2027-01-22",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://makesym.org/authors/",
+        "note": "Six to eight pages plus one or two pages for references."
+      },
+      {
+        "type": "Position and short papers",
+        "date": "2027-01-22",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://makesym.org/authors/",
+        "note": "Two to four pages plus one page for references."
+      },
+      {
+        "type": "Non-paper abstracts",
+        "date": "2027-02-19",
+        "zone": "AoE",
+        "offset": "-12:00",
+        "source": "https://makesym.org/authors/",
+        "note": "Up to two pages including references for journal presentations, posters, industry tutorials or discussions."
+      }
+    ],
+    "proceedings": {
+      "status": "Yes",
+      "source": "https://makesym.org/authors/",
+      "note": "Authors of accepted papers may opt into the AAAI Press symposium proceedings."
+    },
+    "note": "Part of the AAAI Spring Symposium Series at Santa Clara University. At least one author must present in person. The call specifies AoE without a clock time."
+  },
+  {
     "id": "aaai-uncertainty-2027",
     "short": "AAAI Spring · Uncertainty",
     "year": 2027,
@@ -505,7 +558,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-24",
     "site": "https://mleyvaz.github.io/knowing-when-not-to-answer-sss2027/",
     "call": "https://aaai.org/conference/spring-symposia/aaai-2027-spring-symposium-series/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full papers",
@@ -542,7 +595,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-18",
     "site": "https://witsconf.org/wits2026-venue/",
     "call": "https://witsconf.org/wits2026-call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research papers",
@@ -601,7 +654,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-13",
     "site": "https://communities.aisnet.org/sigaithrive/icis/icis2026",
     "call": "https://communities.aisnet.org/sigaithrive/icis/icis2026",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research papers",
@@ -641,7 +694,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-12",
     "site": "https://communities.aisnet.org/sigosra-thrive/icis-workshop-cfp/2026",
     "call": "https://communities.aisnet.org/sigosra-thrive/icis-workshop-cfp/2026",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research-in-progress papers",
@@ -678,7 +731,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-12",
     "site": "https://communities.aisnet.org/sigccris-thrive/conf/icis/icis-2026/pre-icis-2026",
     "call": "https://communities.aisnet.org/sigccris-thrive/conf/icis/icis-2026/pre-icis-2026",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research papers",
@@ -723,7 +776,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-13",
     "site": "https://preicis.sigdsa.org/index.html",
     "call": "https://preicis.sigdsa.org/Research.html",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research papers",
@@ -787,7 +840,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-10-14",
     "site": "https://www.aies-conference.com/2026/",
     "call": "https://www.aies-conference.com/2026/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Required abstract registration",
@@ -828,7 +881,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-24",
     "site": "https://facctconference.org/2027/index.html",
     "call": "https://facctconference.org/2027/cfp.html",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Abstracts",
@@ -870,7 +923,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-02-11",
     "site": "https://iui.acm.org/2027/",
     "call": "https://iui.acm.org/2027/call-for-papers/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Workshop proposals",
@@ -943,7 +996,7 @@ globalThis.IS_EVENTS.push(...[
     "end": null,
     "site": "https://www.worldcist.org/",
     "call": "https://www.worldcist.org/index.php/workshops/aim-2027",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Workshop papers",
@@ -973,7 +1026,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-13",
     "site": "https://communities.aisnet.org/sighci/activities-events/pre-icis-workshop/2026",
     "call": "https://communities.aisnet.org/sighci/activities-events/pre-icis-workshop/2026",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research",
@@ -1017,7 +1070,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-13",
     "site": "https://communities.aisnet.org/sigadit-thrive/digit/digit-2026",
     "call": "https://communities.aisnet.org/sigadit-thrive/digit/digit-2026",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research",
@@ -1067,7 +1120,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-13",
     "site": "https://www.sigsvcworkshop.com/",
     "call": "https://www.sigsvcworkshop.com/call-for-papers",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",
@@ -1114,7 +1167,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-12",
     "site": "https://ais-sigsec.org/2026-09-14-wisp-2026/",
     "call": "https://easychair.org/cfp/wisp2026",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Completed research and case studies",
@@ -1162,7 +1215,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2026-12-13",
     "site": "https://communities.aisnet.org/sigdspe-thrive/dspe-conferences-and-workshops/sigam",
     "call": "https://communities.aisnet.org/sigdspe-thrive/dspe-conferences-and-workshops/sigam",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Extended abstracts",

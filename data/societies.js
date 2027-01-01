@@ -22,7 +22,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-01-17",
     "site": "https://hcais.org/hcais-winter-2027-conference-singapore",
     "call": "https://connect.informs.org/discussion/hcais-winter-2027-conference-operations-management-and-research-in-the-ai-era-jan-16-17-2027-ntu-singapore",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Presentation abstracts",
@@ -60,7 +60,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-10-27",
     "site": "https://meetings.informs.org/wordpress/annual/",
     "call": "https://meetings.informs.org/wordpress/annual/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [],
     "proceedings": {
       "status": "Unknown",
@@ -142,7 +142,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-26",
     "site": "https://pomsmeetings.org/conf-2027/",
     "call": "https://www.poms.org/sites/default/files/2026-06/CFP-POMS-2027_0.pdf",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Presentation abstracts",
@@ -188,7 +188,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-01-09",
     "site": "https://pomsmeetings.org/conf-2027-india/",
     "call": "https://pomsmeetings.org/conf-2027-india/documents/POMS2027_CallForPapers_BITSoM-v1.8.pdf",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Abstracts",
@@ -245,7 +245,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-22",
     "site": "https://www.poms.org/node/1850",
     "call": "https://www.poms.org/node/1850",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Research presentations",
@@ -291,7 +291,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-04-06",
     "site": "https://meetings.informs.org/wordpress/analytics/",
     "call": "https://meetings.informs.org/wordpress/analytics/submit/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Presentation proposals",
@@ -340,7 +340,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-03-10",
     "site": "https://sites.google.com/andrew.cmu.edu/ics-2027/home",
     "call": "https://sites.google.com/andrew.cmu.edu/ics-2027/submission",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Talk abstracts",
@@ -374,7 +374,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-26",
     "site": "https://conferences.insead.edu/isms-marketing-science-conference-2027/",
     "call": "https://conferences.insead.edu/isms-marketing-science-conference-2027/submissions-registration/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Special session proposals",
@@ -420,7 +420,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-06-16",
     "site": "https://icss2027.servicescienceglobal.org/",
     "call": "https://icss2027.servicescienceglobal.org/call-for-abstract-paper/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Track or session proposals",
@@ -466,7 +466,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-07-07",
     "site": "https://meetings.informs.org/wordpress/international/",
     "call": "https://meetings.informs.org/wordpress/international/submit/",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Network analytics cluster",
@@ -519,7 +519,7 @@ globalThis.IS_EVENTS.push(...[
     "end": "2027-05-14",
     "site": "https://cognocon.com/",
     "call": "https://cognocon.com/CFP.php",
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "deadlines": [
       {
         "type": "Full research papers",
@@ -614,5 +614,49 @@ globalThis.IS_EVENTS.push(...[
       "source": "https://connect.informs.org/discussion/call-for-papers-21st-informs-workshop-on-data-mining-and-decision-analytics",
       "note": "Award finalists may receive a journal referral. The organizers do not state whether workshop proceedings exist."
     }
+  },
+  {
+    "id": "nedsi-2027",
+    "short": "NEDSI",
+    "year": 2027,
+    "name": "Northeast Decision Sciences Institute Annual Conference",
+    "kind": "Conference",
+    "topics": [
+      "Decision support"
+    ],
+    "location": "Jersey City, NJ, USA",
+    "country": "USA",
+    "start": "2027-04-01",
+    "end": "2027-04-03",
+    "site": "https://nedsi.decisionsciences.org/conference/",
+    "call": "https://nedsi.decisionsciences.org/call-for-papers/",
+    "checked": "2027-01-01",
+    "deadlines": [
+      {
+        "type": "Full papers",
+        "date": "2027-01-05",
+        "source": "https://nedsi.decisionsciences.org/wp-content/uploads/sites/5/2026/12/NEDSI-2027-CFP_Final.pdf"
+      },
+      {
+        "type": "Abstracts",
+        "date": "2027-01-05",
+        "source": "https://nedsi.decisionsciences.org/wp-content/uploads/sites/5/2026/12/NEDSI-2027-CFP_Final.pdf"
+      },
+      {
+        "type": "Undergraduate and master’s student posters",
+        "date": "2027-01-05",
+        "source": "https://nedsi.decisionsciences.org/wp-content/uploads/sites/5/2026/12/NEDSI-2027-CFP_Final.pdf"
+      }
+    ],
+    "proceedings": {
+      "status": "Yes",
+      "source": "https://nedsi.decisionsciences.org/wp-content/uploads/sites/5/2026/12/NEDSI-2027-CFP_Final.pdf",
+      "note": "NEDSI publishes accepted abstracts and full papers online. Full-paper authors may opt out of publishing the full text."
+    },
+    "organizer": {
+      "name": "Northeast Decision Sciences Institute",
+      "source": "https://nedsi.decisionsciences.org/conference/"
+    },
+    "note": "Tracks include decision support systems, AI, knowledge management, cybersecurity and emerging technologies."
   }
 ]);

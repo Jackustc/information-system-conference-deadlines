@@ -144,7 +144,7 @@ globalThis.IS_EVENTS.push(...[
     "topics": [
       "General IS"
     ],
-    "checked": "2026-12-28",
+    "checked": "2027-01-01",
     "organizer": {
       "name": "CNAIS and Xi’an Jiaotong-Liverpool University",
       "source": "https://cnais.sem.tsinghua.edu.cn/info/1033/2043.htm"
